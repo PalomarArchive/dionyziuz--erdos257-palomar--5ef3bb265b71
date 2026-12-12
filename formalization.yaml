@@ -1,0 +1,399 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Divergent-Reciprocal Multiplicative Supports, Binary Quadratic Norm Forms, Parity-Flip Criteria, and General-Base Smooth Divisible Gaps for Erdős Problem #257"
+  description: >-
+    A self-contained, completely elementary Lean 4 and Mathlib formalization of fifteen partial
+    theorems (four independent proof engines plus eleven applications and corollaries) toward
+    Erdős Problem #257 (Erdős 1948, 1968, 1988; Bloom erdosproblems.com/257), which asks
+    whether the Lambert subseries sum_{n in A} 1 / (2^n - 1) is irrational for every infinite
+    subset A of the positive integers. Using only standard Mathlib primitives (zero custom
+    definitions in Challenge.lean) and targeting divergent-reciprocal (sum_{n in A} 1/n = inf)
+    families at base 2 together with a general-base (b >= 2) smooth divisible-gap criterion,
+    this project proves:
+    (1) a master Q_D-multiplicative invariance theorem via an elementary cyclotomic prime-window
+    construction Phi_D(4Du) (requiring neither Dirichlet L-functions nor PNT in arithmetic
+    progressions), yielding an independent elementary base-2 specialization of Luca & Tachiya
+    (2014, Thm. 1.1) for all infinite eventually periodic supports (D >= 1, N_0 : N) and
+    irrationality for all infinite sets of squarefree integers in an arithmetic progression
+    n == r (mod D) (D >= 1, extending D = 1 of Duverney & Tachiya 2019);
+    (2) irrationality of the base-2 Lambert subseries over zero-density, divergent-reciprocal
+    binary quadratic norm forms: sums of two squares n = a^2 + b^2 (unweighted indicator,
+    contrasting with Chowla 1947's weighted r(n) series), general forms x^2 + k y^2 (k : N,
+    effective domain k >= 1, D >= 1) whenever every prime p == 1 (mod D) is represented, explicit
+    closed-form cases x^2 + 2y^2, x^2 + 3y^2, and x^2 + 4y^2, restrictions to infinite arithmetic
+    progressions n == r (mod D) with D >= 1 and D_0 | D, and stability under arbitrary finite
+    symmetric-difference edits A subset N_{>= 1};
+    (3) irrationality for general local prime-exponent predicates P(q, v_q(n)) (with D >= 1,
+    P(p, 0) <-> P(p, 1) for primes p == 1 (mod D), R subset N, and infinite support), the
+    multiplicative monoids S(Q_D) = {n >= 1 : p | n => p == 1 (mod D)} (D >= 1; zero density
+    for D >= 3), modular prime-exponent divisibility supports {n >= 1 : q mod D in Bad =>
+    k | v_q(n)} (for D >= 1, k : N, and Bad subset N with (1 mod D) notin Bad, recovering
+    prime-avoidance sets at k = 0), and an orthogonal anti-multiplicative cofinite prime
+    parity-flip engine (a in A <-> pa notin A for p >= N_0, p nmid a, immediately covering
+    positive-density omega(n) and Liouville Omega(n) parity supports); and
+    (4) a general-base (b >= 2) P-smooth divisible-gap criterion for infinite A subset N_{>= 1}
+    contained in B union S(P) (where S(P) = {n >= 1 : p | n => p in P} for a finite prime set P,
+    B subset N with effective domain 0 notin B, and for every K there exist M >= 3, m >= 2, W
+    with (prod_{p in P} p)^m | M, (n in B, n <= M + W => n | M), and
+    K*(M + min(W, 2^m - 1) + 2) < b^(min(W, 2^m - 1))).
+    This formalization does not resolve Erdős Problem #257 in full generality.
+  authors:
+    - "Edwin Jongsma"
+  license: "MIT"
+  responsible_maintainers:
+    - "Edwin Jongsma"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J72", "11A05", "11E16", "68V20"]
+
+sources:
+  - title: "Divergent-Reciprocal Multiplicative Supports, Binary Quadratic Norm Forms, Parity-Flip Criteria, and General-Base Smooth Divisible Gaps for Erdős Problem #257"
+    authors:
+      - "Edwin Jongsma"
+    id: "https://github.com/dionyziuz/erdos257-palomar"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Accompanying manuscript (paper/main.tex, paper/main.pdf) and Lean 4 formalization by Edwin
+      Jongsma establishing fifteen partial results (4 independent engines + 11 applications and
+      corollaries) toward Erdős Problem #257. Prior-art overlaps and classical subcases are
+      explicitly separated: Theorem 1.2(b) (irrational_of_eventually_periodic) gives an
+      independent elementary base-2 proof of a special case of Luca & Tachiya (2014, IJNT,
+      Thm. 1.1); D = 1 inside Theorem 1.2(c) recovers Duverney & Tachiya (2019, Forum Math.);
+      D = 1 / A = D * N_{>= 1} inside Theorems 1.2(a)–(b) and 1.4(b)–(c) recover Erdős (1948);
+      and Theorem 1.5 accepts both reciprocal-summable subcases (e.g., B = empty, A subset S(P),
+      overlapping Will Cook's Palomar entries PALOMAR-2026-10-21-000018 and
+      PALOMAR-2026-10-21-000020) and divergent-reciprocal supports (e.g., B_blk union S(P))
+      outside reciprocal-summable criteria. Dedicated reciprocal-summable criteria are omitted
+      from comparator.json. Relative to the cited literature (Chowla 1947; Erdős 1948, 1968, 1988;
+      Borwein 1991, 1992; Duverney 1996; Luca & Tachiya 2014; Duverney & Tachiya 2019; Tao &
+      Teräväinen 2025; Bloom #257; Cook 2026a, 2026b), the elementary cyclotomic Q_D-invariance
+      engine, the zero-density divergent-reciprocal binary norm-form and S(Q_D) monoid suites,
+      the cofinite prime parity-flip criterion, and the general-base P-smooth divisible-gap
+      criterion are formalized extensions; wider literature priority outside the cited references
+      is unknown.
+  - title: "Irrationality of Lambert series associated with a periodic sequence"
+    authors:
+      - "Florian Luca"
+      - "Yohei Tachiya"
+    id: "https://doi.org/10.1142/S1793042113501121"
+    type: "paper"
+    relationship: "independently-proves"
+    note: >-
+      Int. J. Number Theory 10 (2014), no. 3, 623–636, Theorem 1.1 proves irrationality of
+      sum_{n >= 1} a_n / (q^n - 1) for every integer |q| > 1 and every eventually periodic
+      rational sequence {a_n} not eventually zero. Theorem 1.2(b) (irrational_of_eventually_periodic)
+      gives an independent elementary base-2 proof of the {0, 1}-indicator special case.
+  - title: "Refinement of the Chowla–Erdős method and linear independence of certain Lambert series"
+    authors:
+      - "Daniel Duverney"
+      - "Yohei Tachiya"
+    id: "https://doi.org/10.1515/forum-2018-0299"
+    type: "paper"
+    relationship: "independently-proves"
+    note: >-
+      Forum Math. 31 (2019), no. 6, 1557–1566 proves irrationality (and Q-linear independence over
+      powers of 2) of the squarefree Lambert series sum_{n squarefree} 1/(2^n - 1), which is
+      recovered as the D = 1 case of Theorem 1.2(c) (irrational_squarefree_mod_ap); general
+      infinite squarefree arithmetic progressions n == r (mod D) extend beyond D = 1.
+  - title: "On series of the Lambert type which assume irrational values for rational values of the argument"
+    authors:
+      - "Sarvadaman Chowla"
+    id: "Proc. Nat. Inst. Sci. India 13 (1947), 171–173"
+    type: "paper"
+    relationship: "background"
+    note: "Initiates the Chowla–Erdős method and studies weighted sums-of-two-squares Lambert series sum r(n)/t^n (contrasted with the unweighted indicator N_1 in Theorem 1.3(a))."
+  - title: "On arithmetical properties of Lambert series"
+    authors:
+      - "Paul Erdős"
+    id: "J. Indian Math. Soc. (N.S.) 12 (1948), 63–66"
+    type: "paper"
+    relationship: "background"
+    note: "Proves irrationality of the full Lambert series sum_{n >= 1} 1/(b^n - 1) for every integer base b >= 2 via prime-factor divisibility of the divisor function d(n)."
+  - title: "On the irrationality of certain series"
+    authors:
+      - "Paul Erdős"
+    id: "Math. Student 36 (1968), 222–226"
+    type: "paper"
+    relationship: "background"
+    note: "Establishes early irrationality results for sparse Lambert-type subseries, including pairwise coprime supports with finite reciprocal sum."
+  - title: "On the irrationality of certain series: problems and results"
+    authors:
+      - "Paul Erdős"
+    id: "https://doi.org/10.1017/CBO9780511897184.009"
+    type: "paper"
+    relationship: "background"
+    note: "New Advances in Transcendence Theory (A. Baker, ed.), Cambridge Univ. Press, 1988, pp. 102–109. Survey compiling irrationality problems for Lambert-type and reciprocal series, including Erdős Problem #257."
+  - title: "On the irrationality of sum 1/(q^n + r)"
+    authors:
+      - "Peter B. Borwein"
+    id: "https://doi.org/10.1016/S0022-314X(05)80041-1"
+    type: "paper"
+    relationship: "background"
+    note: "J. Number Theory 37 (1991), no. 3, 253–259. Analytic Padé-approximation proof of irrationality for q-series sum 1/(q^n + r)."
+  - title: "On the irrationality of certain series"
+    authors:
+      - "Peter B. Borwein"
+    id: "https://doi.org/10.1017/S030500410007081X"
+    type: "paper"
+    relationship: "background"
+    note: "Math. Proc. Cambridge Philos. Soc. 112 (1992), no. 1, 141–146. Padé-approximation proofs of irrationality and non-Liouville properties for Lambert-type series."
+  - title: "À propos de la série sum_{n=1}^{+inf} x^n / (q^n - 1)"
+    authors:
+      - "Daniel Duverney"
+    id: "https://doi.org/10.5802/jtnb.163"
+    type: "paper"
+    relationship: "background"
+    note: "J. Théor. Nombres Bordeaux 8 (1996), no. 1, 173–181. Elementary and analytic irrationality methods for Lambert series evaluated at rational points."
+  - title: "Über die Einteilung der positiven ganzen Zahlen in vier Klassen nach der Mindestzahl der zu ihrer additiven Zusammensetzung erforderlichen Quadrate"
+    authors:
+      - "Edmund Landau"
+    id: "Arch. Math. Phys. (3) 13 (1908), 305–312"
+    type: "paper"
+    relationship: "background"
+    note: "Establishes the asymptotic c x / sqrt(log x) (density zero) for positive integers representable as sums of two squares."
+  - title: "Quantitative correlations and some problems on prime factors of consecutive integers"
+    authors:
+      - "Terence Tao"
+      - "Joni Teräväinen"
+    id: "https://arxiv.org/abs/2512.01739"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Proves that sum_{n >= 1} omega(n) / 2^n = sum_{p prime} 1 / (2^p - 1) is irrational,
+      settling the full prime support A = P case of Erdős Problem #257 at base 2 via analytic
+      correlation and sieve methods outside the elementary formalized frameworks of this entry.
+  - title: "Erdős #257: irrationality for every reciprocal-summable support and every integer base"
+    authors:
+      - "Will Cook"
+    id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-21-000018"
+    type: "other"
+    relationship: "background"
+    note: >-
+      Permissively licensed (Apache-2.0, wcook04/plectis-erdos-lean, commit
+      c39cea6a976747d132a848d26f110b9c608d5a45) Palomar Registry formalization of all-base
+      irrationality for reciprocal-summable supports sum_{a in A} 1/a < inf. Inspected for
+      technique inspiration on carry/block analysis; zero code was copied, and dedicated
+      reciprocal-summable criteria are omitted from comparator.json (note: Theorem 1.5 overlaps
+      Cook's entries when B = empty and A subset S(P)).
+  - title: "Erdős problem #257: all base irrationality of the reciprocal Mersenne subseries for every infinite reciprocal summable support, with weighted mass and positive cover extensions, achievement set geometry, and exact greedy membership criteria"
+    authors:
+      - "Will Cook"
+    id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-21-000020"
+    type: "other"
+    relationship: "background"
+    note: >-
+      Permissively licensed (Apache-2.0, wcook04/plectis-erdos-lean, commit
+      52f29ad173b04e3bac941b3663f2b9aebe5de0bb) Palomar Registry formalization extending
+      reciprocal-summable all-base irrationality to weighted mass, positive cover, achievement set,
+      and greedy membership criteria. Inspected for technique inspiration; zero code was copied,
+      and dedicated reciprocal-summable criteria are omitted from comparator.json.
+  - title: "Erdős Problem #257"
+    contributors:
+      - name: "Thomas F. Bloom"
+        role: "problem-list maintainer"
+    id: "https://www.erdosproblems.com/257"
+    type: "web discussion"
+    relationship: "background"
+    note: "Problem catalog entry and community discussion tracking Erdős Problem #257."
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-21-000018"
+    relationship: "independent"
+    note: "Will Cook's Apache-2.0 Lean 4 formalization of all-base irrationality for reciprocal-summable supports (technique inspiration only; zero copied code)."
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-21-000020"
+    relationship: "independent"
+    note: "Will Cook's Apache-2.0 Lean 4 formalization extending reciprocal-summable irrationality with weighted mass, positive cover, and greedy criteria (technique inspiration only; zero copied code)."
+  - id: "https://github.com/dionyziuz/erdos291-palomar"
+    relationship: "independent"
+    note: "Author's companion Palomar Registry formalization on Erdős Problem #291."
+  - id: "https://github.com/dionyziuz/erdos699-palomar"
+    relationship: "independent"
+    note: "Author's companion Palomar Registry formalization on Erdős Problem #699."
+  - id: "https://github.com/dionyziuz/proof_harness"
+    relationship: "adapts"
+    note: >-
+      Author's human-in-the-loop Lean 4 proving-harness repository preserving the exploratory
+      development archive; this repository hosts the minimal self-contained transitive closure
+      (160 private helpers + 15 public Challenge/Solution theorems) and accompanying manuscript
+      (paper/).
+
+status:
+  scope: >-
+    Partial results toward Erdős Problem #257; does NOT resolve the full conjecture.
+    While these fifteen theorems (4 independent engines + 11 applications/corollaries) establish
+    irrationality across large divergent-reciprocal families — including zero-density binary
+    quadratic norm forms, prime-congruence monoids S(Q_D) (zero density for D >= 3), local
+    prime-exponent predicates, positive-density eventually periodic and squarefree AP supports,
+    anti-multiplicative cofinite prime parity-flip supports, and general-base P-smooth divisible
+    gaps — establishing irrationality for an arbitrary infinite support A subset N_{>= 1} with
+    divergent reciprocal sum sum_{a in A} 1/a = inf lacking multiplicative invariance, parity-flip
+    symmetry, or smooth-divisible-gap structure (for instance, {n >= 1 : omega(n) == 0 (mod 3)} or
+    unstructured positive-relative-density subsets of primes) remains open. (Note that the full
+    prime support A = P, where L_2(P) = sum_{n >= 1} omega(n)/2^n, was settled analytically by
+    Tao & Teräväinen 2025, arXiv:2512.01739, outside these elementary frameworks.) All 15 compared
+    theorems in Challenge.lean are proved in Solution.lean with zero sorry, zero admit, zero
+    native_decide, zero warnings, and only Lean's three standard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "large language models via human-in-the-loop Lean 4 proving harness"
+      framework: "proof_harness (https://github.com/dionyziuz/proof_harness)"
+      tool_setup: >-
+        Exploratory theorem discovery and Lean 4 proof synthesis carried out with the author's
+        human-in-the-loop Lean 4 proving harness against leanprover/lean4:v4.35.0-rc2 and Mathlib.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local workstation and API inference"
+      prompting_notes: >-
+        Multi-timescale human-guided theorem-proving loop with Python falsification gates,
+        periodic trajectory audits, lateral pivoting across orthogonal proof engines, and
+        minimal transitive-closure extraction.
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: >-
+        Human problem selection, lateral-pivot steering, final theorem wiring,
+        independent audit of every formal statement and hypothesis against classical mathematics,
+        literature comparison, manuscript authoring, and standalone Challenge/Solution packaging.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0"
+        hardware: "local workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    All formal proofs were machine-checked by the Lean 4 kernel (v4.35.0-rc2 / Mathlib,
+    zero errors and zero warnings under -DwarningAsError=true, standard axioms only).
+
+fidelity:
+  divergences: >-
+    Every theorem in Challenge.lean is stated directly in standard Mathlib primitives (Irrational,
+    tsum, Nat.Prime, Nat.ModEq, Squarefree, Nat.factorization, symmDiff, Finset.prod) with zero
+    custom definitions. Effective non-vacuous parameter domains: in Theorems 1.3(b), 1.3(f), and
+    1.3(g), k : N has effective domain k >= 1 (at k = 0 no prime is a square, making the prime
+    representability hypothesis vacuously false for every D >= 1); in Theorem 1.5, B : Set N has
+    effective domain 0 notin B (since 0 in B with 0 <= M + W forces 0 | M, contradicting 3 <= M);
+    and in Theorem 1.4(c), k : N includes k = 0, where 0 | v_q(n) means v_q(n) = 0 (i.e., q nmid n),
+    smoothly recovering prime-avoidance sets {n >= 1 : forall q prime, q | n => q mod D notin Bad}.
+    Theorem 1.3(g) explicitly requires A subset Set.Ici 1 so the n = 0 term 1/(2^0 - 1) never
+    arises.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Edwin Jongsma"
+  notes: >-
+    No independent human peer refereeing has occurred. Two internal review activities were carried
+    out prior to publication: (1) manual author audit by Edwin Jongsma separated into (a) a
+    statement-and-type audit of Challenge.lean (verifying pure-Mathlib classical fidelity,
+    definitional type equality against Solution.lean, and that its deliberate sorry placeholders
+    appear only in the 15 theorem bodies) and (b) a proof-and-kernel audit of Solution.lean
+    (verifying zero sorry, zero warnings under -DwarningAsError=true on
+    leanprover/lean4:v4.35.0-rc2, standard axioms only ([propext, Classical.choice, Quot.sound]),
+    and absence of forbidden tokens including sorry, admit, native_decide, unsafe, implemented_by,
+    extern, and axiom); and (2) multi-round automated LLM-assisted pre-submission auditing using
+    the author's local science_checker workflow, covering the accompanying LaTeX manuscript
+    (paper/main.tex), its bibliographic metadata, and its alignment with anc/Erdos257Core.lean.
+
+alignment:
+  namespace: "Erdos257"
+  statements:
+    - source: "Theorem 1.2(a) — Master Q_D-multiplicative invariance criterion (base 2)"
+      lean: "Erdos257.irrational_of_prime_mod_one_invariant"
+      module: "Challenge"
+      status: "proved"
+      note: "For D >= 1 and infinite A subset N_{>= 1}, if a in A <-> p*a in A for all primes p == 1 (mod D) with p nmid a, then sum_{n in A} 1/(2^n - 1) is irrational (D = 1, A = N_{>= 1} recovers Erdős 1948)."
+    - source: "Theorem 1.2(b) — Eventually periodic supports (base 2)"
+      lean: "Erdos257.irrational_of_eventually_periodic"
+      module: "Challenge"
+      status: "proved"
+      note: "For D >= 1, N_0 : N, and infinite A subset N_{>= 1} with a in A <-> a + D in A for all a >= N_0, sum_{n in A} 1/(2^n - 1) is irrational (subsumes all infinite arithmetic progressions; independent elementary base-2 specialization of Luca & Tachiya 2014, Thm. 1.1; A = D * N_{>= 1} recovers Erdős 1948 at base 2^D)."
+    - source: "Theorem 1.2(c) — Squarefree integers in an arithmetic progression (base 2)"
+      lean: "Erdos257.irrational_squarefree_mod_ap"
+      module: "Challenge"
+      status: "proved"
+      note: "For D >= 1 and r : N, whenever {n >= 1 : Squarefree n and n == r (mod D)} is infinite, its base-2 Lambert subseries is irrational (D = 1 recovers Duverney & Tachiya 2019)."
+    - source: "Theorem 1.3(a) — Sums of two squares (base 2)"
+      lean: "Erdos257.irrational_sum_two_squares"
+      module: "Challenge"
+      status: "proved"
+      note: "The base-2 Lambert subseries over {n >= 1 : exists a b : N, n = a^2 + b^2} (density 0 by Landau 1908, divergent reciprocal sum; unweighted indicator contrasting with Chowla 1947's weighted r(n) series) is irrational."
+    - source: "Theorem 1.3(b) — General binary quadratic norm form x^2 + k y^2 (base 2)"
+      lean: "Erdos257.irrational_norm_form_of_mod_one_rep"
+      module: "Challenge"
+      status: "proved"
+      note: "For k : N (effective domain k >= 1) and D >= 1, if every prime p == 1 (mod D) satisfies p = u^2 + k v^2, then sum_{n >= 1, n = x^2 + k y^2} 1/(2^n - 1) is irrational."
+    - source: "Theorem 1.3(c) — Norm form x^2 + 2y^2 (base 2)"
+      lean: "Erdos257.irrational_x2_add_2y2"
+      module: "Challenge"
+      status: "proved"
+      note: "Explicit closed-form irrationality of the base-2 Lambert subseries over {n >= 1 : exists x y : N, n = x^2 + 2 y^2}."
+    - source: "Theorem 1.3(d) — Norm form x^2 + 3y^2 (base 2)"
+      lean: "Erdos257.irrational_x2_add_3y2"
+      module: "Challenge"
+      status: "proved"
+      note: "Explicit closed-form irrationality of the base-2 Lambert subseries over {n >= 1 : exists x y : N, n = x^2 + 3 y^2}."
+    - source: "Theorem 1.3(e) — Norm form x^2 + 4y^2 (base 2)"
+      lean: "Erdos257.irrational_x2_add_4y2"
+      module: "Challenge"
+      status: "proved"
+      note: "Explicit closed-form irrationality of the base-2 Lambert subseries over {n >= 1 : exists x y : N, n = x^2 + 4 y^2}."
+    - source: "Theorem 1.3(f) — Binary norm forms in arithmetic progressions (base 2)"
+      lean: "Erdos257.irrational_norm_form_mod_ap"
+      module: "Challenge"
+      status: "proved"
+      note: "For k, D_0, D, r : N with D >= 1, D_0 | D (effective domain k >= 1), prime representability p == 1 (mod D_0) => p = u^2 + k v^2, and infinite support {n >= 1 : n == r (mod D) and n = x^2 + k y^2}, its base-2 Lambert subseries is irrational (specializes at k = 1, D_0 = 4 to sums of two squares in infinite arithmetic progressions modulo 4m, i.e., 4 | D)."
+    - source: "Theorem 1.3(g) — Finite symmetric-difference stability for binary norm forms (base 2)"
+      lean: "Erdos257.irrational_symmDiff_finite_norm_form"
+      module: "Challenge"
+      status: "proved"
+      note: "For k : N (effective domain k >= 1), D >= 1, prime representability p == 1 (mod D) => p = u^2 + k v^2, and A subset N_{>= 1} with finite symmetric difference against {n >= 1 : n = x^2 + k y^2}, sum_{n in A} 1/(2^n - 1) is irrational."
+    - source: "Theorem 1.4(a) — Local prime-exponent predicates with modulus constraint (base 2)"
+      lean: "Erdos257.irrational_prime_exp_pred_mod"
+      module: "Challenge"
+      status: "proved"
+      note: "For D >= 1, P : N -> N -> Prop with P p 0 <-> P p 1 for all primes p == 1 (mod D), and R : Set N, whenever {n >= 1 : n mod D in R and forall q prime, P q (v_q(n))} is infinite, its base-2 Lambert subseries is irrational."
+    - source: "Theorem 1.4(b) — Multiplicative monoid S(Q_D) of p == 1 (mod D) primes (base 2)"
+      lean: "Erdos257.irrational_primes_mod_one_monoid"
+      module: "Challenge"
+      status: "proved"
+      note: "For every D >= 1, the base-2 Lambert subseries over {n >= 1 : forall p prime, p | n => p == 1 (mod D)} is irrational (zero density for D >= 3, divergent reciprocal sum; D = 1 recovers Erdős 1948)."
+    - source: "Theorem 1.4(c) — Modular prime-exponent divisibility sets (base 2)"
+      lean: "Erdos257.irrational_div_exp_mod_set"
+      module: "Challenge"
+      status: "proved"
+      note: "For D >= 1, k : N, and Bad : Set N with 1 mod D notin Bad, the base-2 Lambert subseries over {n >= 1 : forall q prime, q mod D in Bad => k | v_q(n)} is irrational (recovering prime-avoidance sets at k = 0, S(Q_D) at k = 0 and Bad = {r | r != 1 mod D}, sums of two squares at D = 4, k = 2, Bad = {3}, and Erdős 1948 at Bad = empty)."
+    - source: "Theorem 1.4(d) — Cofinite prime parity-flip criterion (base 2)"
+      lean: "Erdos257.irrational_of_cofinite_prime_parity_flip"
+      module: "Challenge"
+      status: "proved"
+      note: "For infinite A subset N_{>= 1} and N_0 : N, if a in A <-> p*a notin A for all primes p >= N_0 with p nmid a, then sum_{n in A} 1/(2^n - 1) is irrational (encompassing positive-density omega(n) even/odd and Liouville Omega(n) even/odd supports)."
+    - source: "Theorem 1.5 — General base-b P-smooth divisible-gap criterion"
+      lean: "Erdos257.irrational_base_b_of_smooth_divisible_gaps"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        For integer base b >= 2, finite prime set P, B subset N (effective domain 0 notin B), and
+        infinite A subset N_{>= 1} with A subset B union S(P) (where S(P) = {n >= 1 : forall p
+        prime, p | n => p in P}), if for every K : N there exist M, m, W : N with M >= 3, m >= 2,
+        (prod_{p in P} p)^m | M, (forall n in B, n <= M + W => n | M), and
+        K*(M + min(W, 2^m - 1) + 2) < b^(min(W, 2^m - 1)), then sum_{n in A} 1/(b^n - 1) is
+        irrational. (Note: B = empty, A subset S(P) overlaps Cook's reciprocal-summable entries,
+        while B = B_blk yields upper-density-1 divergent-reciprocal supports.)
+
+acknowledgements: >-
+  Built with Lean 4 (v4.35.0-rc2) and Mathlib. Author contact: Edwin Jongsma
+  (marvin@dionyziuz.com).

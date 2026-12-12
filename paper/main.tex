@@ -1,0 +1,557 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\hypersetup{
+  pdftitle={Divergent-Reciprocal Multiplicative Supports, Binary Quadratic Norm Forms, Parity-Flip Criteria, and General-Base Smooth Divisible Gaps for Erdos Problem 257},
+  pdfauthor={Edwin Jongsma}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\SymDiff}{\triangle}
+\newcommand{\ord}{\operatorname{ord}}
+
+\title[Multiplicative Supports, Norm Forms, and Smooth Divisible Gaps for Erd\H{o}s \#257]{%
+  Divergent-Reciprocal Multiplicative Supports, Binary Quadratic Norm Forms, Parity-Flip Criteria, and General-Base Smooth Divisible Gaps for Erd\H{o}s Problem \#257}
+
+\author{Edwin Jongsma}
+\address{Independent Researcher}
+\email{marvin@dionyziuz.com}
+
+\date{December 2026}
+
+\subjclass[2020]{11J72, 11A05, 11E16, 68V20}
+\keywords{Lambert series, irrationality, Erd\H{o}s Problem \#257, sums of two squares, binary quadratic forms, cyclotomic polynomials, Lean 4 formal verification}
+
+\begin{document}
+
+\begin{abstract}
+For an infinite set A of positive integers and an integer base b at least 2, Erd\H{o}s Problem \#257 asks whether the Lambert subseries summing 1/(b to the n minus 1) over n in A is always irrational, primarily at base 2. While the full conjecture remains open, we establish four elementary irrationality engines with eleven applications (formalized as fifteen public theorems in Lean 4 and Mathlib with zero custom definitions in the statement surface and standard axioms only) targeting divergent-reciprocal supports at base 2 and general-base smooth divisible gaps. First, an elementary cyclotomic prime-window construction on values of the D-th cyclotomic polynomial at multiples of 4D (using neither Dirichlet L-functions nor the prime number theorem in arithmetic progressions) yields a master multiplicative invariance theorem for primes congruent to 1 mod D at base 2; this gives an elementary base-2 specialization of Luca and Tachiya (2014) for eventually periodic supports and covers all infinite squarefree sets in an arithmetic progression (extending modulus 1 of Duverney and Tachiya 2019). Second, norm-form composition and Thue's pigeonhole lemma yield irrationality for zero-density, divergent-reciprocal binary quadratic norm forms: sums of two squares, general forms x squared plus k y squared under prime representability mod D, explicit cases k = 2, 3, 4, arithmetic progressions, and finite symmetric-difference edits. Third, we treat local prime-exponent predicates with modulus constraints, multiplicative monoids of primes congruent to 1 mod D (zero density for D at least 3), modular exponent-divisibility sets, and an orthogonal cofinite prime parity-flip engine covering prime-factor parity supports. Finally, for every base b at least 2, we prove a P-smooth divisible-gap criterion covering upper-density-1 block supports unioned with P-smooth numbers.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+For an integer base $b \ge 2$ and a subset $A \subseteq \N_{>0} := \{1, 2, 3, \dots\}$, define the \emph{Lambert subseries}
+\[
+  L_b(A) := \sum_{n \in A} \frac{1}{b^n - 1}
+  = \sum_{m=1}^{\infty} \frac{d_A(m)}{b^m},
+  \qquad \text{where } d_A(m) := \#\{d \in A : d \mid m\}.
+\]
+The elementary divisor-function approach to irrationality of Lambert series was initiated by Chowla~\cite{Chowla1947} (who studied weighted series such as $\sum r(n)/t^n$, where $r(n)$ counts representations as a sum of two squares) and Erd\H{o}s~\cite{Erdos1948}, who proved that the full series $L_b(\N_{>0}) = \sum_{n=1}^{\infty} 1/(b^n - 1)$ is irrational for every integer $b \ge 2$ by combining Chinese Remainder Theorem constructions with prime-factor divisibility of $\tau(m) := d_{\N_{>0}}(m)$. Analytic Pad\'e-approximation methods for related $q$-series and Lambert series were developed by Borwein~\cite{Borwein1991,Borwein1992} and Duverney~\cite{Duverney1996}. In his 1988 survey~\cite{Erdos1988} (cataloged as \textbf{Erd\H{o}s Problem~\#257} in~\cite{BloomErdos257}), Erd\H{o}s asked whether irrationality persists for every infinite support $A \subseteq \N_{>0}$.
+
+\begin{conjecture}[Erd\H{o}s~\cite{Erdos1988}; Erd\H{o}s Problem~\#257~\cite{BloomErdos257}]\label{conj:257}
+For every infinite subset $A \subseteq \N_{>0}$, the base-$2$ Lambert subseries
+\[
+  L_2(A) = \sum_{n \in A} \frac{1}{2^n - 1}
+\]
+is irrational.
+\end{conjecture}
+
+Several substantial partial regimes of Conjecture~\ref{conj:257} are already established in the literature:
+\begin{itemize}
+  \item \emph{Sparse / reciprocal-summable supports:} Erd\H{o}s~\cite{Erdos1968} proved irrationality under strong sparsity hypotheses such as pairwise coprime supports with finite reciprocal sum $\sum_{n \in A} 1/n < \infty$. Recently, Will Cook~\cite{Cook2026a,Cook2026b} formalized in Lean~4 (Apache-2.0) the all-base irrationality of $L_b(A)$ for every infinite reciprocal-summable support ($\sum_{n \in A} 1/n < \infty$), together with weighted-mass, positive-cover, achievement-set, and exact greedy-membership extensions. (We inspected~\cite{Cook2026a,Cook2026b} for technique inspiration on carry/block arguments without copying any code, and we omit dedicated reciprocal-summable criteria from our formal benchmark suite.)
+  \item \emph{Eventually periodic and squarefree supports:} Luca and Tachiya~\cite[Theorem~1.1]{LucaTachiya2014} proved that $\sum_{n=1}^{\infty} a_n / (q^n - 1)$ is irrational for every integer $|q| > 1$ and every eventually periodic rational sequence $\{a_n\}_{n \ge 1}$ not eventually zero. Duverney and Tachiya~\cite{DuverneyTachiya2019} refined the Chowla--Erd\H{o}s method to prove irrationality (and $\Q$-linear independence over powers of $2$) for $s$-free and squarefree Lambert series $\sum_{n \text{ squarefree}} 1/(2^n - 1)$.
+  \item \emph{The full prime support $A = \PP$:} Observing that $L_2(\PP) = \sum_{p \in \PP} 1/(2^p - 1) = \sum_{m=1}^{\infty} \omega(m)/2^m$, Tao and Ter\"av\"ainen~\cite{TaoTeravainen2025} recently settled the prime support $A = \PP$ using quantitative two-point correlations of multiplicative functions and high-dimensional Maynard-type sieves.
+\end{itemize}
+
+This paper does \emph{not} resolve Conjecture~\ref{conj:257} in full generality. Instead, we develop four completely elementary proof engines---and eleven concrete applications and corollaries, formalized as fifteen public Lean~4 theorems in \path{anc/Erdos257Core.lean} with zero custom definitions in the statement surface---targeting large divergent-reciprocal ($\sum_{n \in A} 1/n = \infty$) families at base $2$ together with a general-base ($b \ge 2$) smooth divisible-gap criterion.
+
+\paragraph{\textbf{Notation.}} Throughout, $\N := \{0, 1, 2, \dots\}$, $\N_{>0} := \{1, 2, \dots\}$, $\PP$ denotes the set of prime numbers, $\varphi(D)$ is Euler's totient function, $\Phi_D(X) \in \Z[X]$ is the $D$-th cyclotomic polynomial, $v_q(n)$ is the $q$-adic valuation of $n \ge 1$, $p^e \parallel m$ denotes exact prime-power divisibility ($p^e \mid m$ and $p^{e+1} \nmid m$, writing $p \parallel m$ for $e = 1$), $\omega(n)$ and $\Omega(n)$ denote the numbers of prime factors of $n$ counted without and with multiplicity, and $\SymDiff$ denotes symmetric difference. For any $D \ge 1$, set $Q_D := \{p \in \PP : p \equiv 1 \pmod{D}\}$. For any subset $P \subseteq \PP$ (finite or infinite), let
+\[
+  S(P) := \{n \in \N_{>0} : \forall p \in \PP,\; p \mid n \Rightarrow p \in P\}
+\]
+denote the multiplicative monoid generated by $P$; thus $S(Q_D)$ consists of positive integers all of whose prime factors satisfy $p \equiv 1 \pmod{D}$, while for finite $P \subset \PP$, $S(P)$ is the set of $P$-smooth positive integers.
+
+Relative to the cited literature~\cite{Chowla1947,Erdos1948,Erdos1968,Erdos1988,Borwein1991,Borwein1992,Duverney1996,LucaTachiya2014,DuverneyTachiya2019,TaoTeravainen2025,BloomErdos257,Cook2026a,Cook2026b}, our main contributions are: (i) the elementary cyclotomic prime-window engine (Proposition~\ref{prop:cyclo-window}) proving base-$2$ $Q_D$-multiplicative invariance (Theorem~\ref{thm:qd-master}(a)) without Dirichlet $L$-functions or the prime number theorem in arithmetic progressions; (ii) the zero-density, divergent-reciprocal binary quadratic norm-form suite (Theorem~\ref{thm:norm-forms}, unweighted indicator $1_{N_k}$ contrasting with Chowla's weighted $r(n)$) and modular prime-exponent / $S(Q_D)$ monoid criteria (Theorem~\ref{thm:monoids-parity}(a)--(c)); (iii) the orthogonal cofinite prime parity-flip engine (Theorem~\ref{thm:monoids-parity}(d)); and (iv) the general-base ($b \ge 2$) $P$-smooth divisible-gap criterion (Theorem~\ref{thm:general-base}). Prior-art overlaps are explicitly separated below; wider literature priority outside the cited references is unknown. Figure~\ref{fig:architecture} summarizes the logical architecture of the four engines and their relationship to the remaining open frontier.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=3pt, align=center, font=\footnotesize, inner sep=5pt, text width=3.55cm},
+  widebox/.style={draw, rounded corners=3pt, align=center, font=\footnotesize, inner sep=5pt, text width=9.6cm},
+  arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+  \node[box, fill=blue!6] (cyclo) at (0, 2.4)
+    {\textbf{Cyclotomic Window}\\$\Phi_D(4Du)$ primes\\$p \equiv 1 \pmod{D}$ in $(k^4, 2^k)$};
+  \node[box, fill=blue!6] (qd) at (0, 0.7)
+    {\textbf{Thm.~\ref{thm:qd-master} (Base $2$)}\\$Q_D$-invariance master;\\periodic \& squarefree APs};
+  \node[box, fill=green!7] (norm) at (-4.0, -1.1)
+    {\textbf{Thm.~\ref{thm:norm-forms} (Density $0$)}\\$a^2 + b^2$, $x^2 + k y^2$\\($k=2,3,4$), APs \& finite edits};
+  \node[box, fill=green!7] (monoid) at (0, -1.1)
+    {\textbf{Thm.~\ref{thm:monoids-parity}(a)--(c)}\\$S(Q_D)$ monoids, local\\$P(q, v_q(n))$, $k \mid v_q(n)$};
+  \node[box, fill=orange!8] (parity) at (4.2, 0.7)
+    {\textbf{Thm.~\ref{thm:monoids-parity}(d) (Base $2$)}\\Cofinite prime parity-flip\\$d_A(pm') = \tau(m')$ ($\omega, \Omega$)};
+  \node[box, fill=purple!7] (genb) at (4.2, -1.1)
+    {\textbf{Thm.~\ref{thm:general-base} (All $b \ge 2$)}\\$P$-smooth divisible gaps\\($A \subseteq B \cup S(P)$, e.g.\ $B_{\mathrm{blk}}$)};
+  \node[widebox, dashed, fill=gray!8] (open) at (0.1, -2.85)
+    {\textbf{Remaining Open Frontier ($\sum 1/n = \infty$, no multiplicative / parity-flip / gap structure)}\\
+     Open benchmark: $\{n \ge 1 : \omega(n) \equiv 0 \pmod{3}\}$ (full prime support $A = \PP$ settled analytically in~\cite{TaoTeravainen2025})};
+
+  \draw[arr] (cyclo) -- (qd);
+  \draw[arr] (qd) -- (norm);
+  \draw[arr] (qd) -- (monoid);
+  \draw[arr, dashed] (norm) -- (open);
+  \draw[arr, dashed] (monoid) -- (open);
+  \draw[arr, dashed] (genb) -- (open);
+\end{tikzpicture}
+\caption{Logical architecture of the four formalized elementary irrationality engines (four independent proof engines yielding fifteen Lean~4 theorems), alongside the remaining open frontier.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Statement of Main Theorems}\label{subsec:statements}
+
+Our fifteen Lean-verified theorems (four independent engines plus eleven applications and corollaries) organize cleanly into four main theorems (Theorems~\ref{thm:qd-master}--\ref{thm:general-base}).
+
+\begin{theorem}[Master $Q_D$-Multiplicative Invariance, Eventually Periodic Sets, and Squarefree APs]\label{thm:qd-master}
+Let $D \ge 1$ be an integer.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Master $Q_D$-multiplicative invariance:} Let $A \subseteq \N_{>0}$ be an infinite set such that for every prime $p \equiv 1 \pmod{D}$ and every $a \in \N$ with $p \nmid a$,
+  \[
+    a \in A \iff p a \in A.
+  \]
+  Then $L_2(A) = \sum_{n \in A} 1/(2^n - 1)$ is irrational. (Taking $D = 1$, $A = \N_{>0}$ recovers Erd\H{o}s~\cite{Erdos1948} at base $2$.)
+  \item \emph{Eventually periodic supports:} Let $N_0 \in \N$, and let $A \subseteq \N_{>0}$ be an infinite set satisfying $a \in A \iff a + D \in A$ for all $a \ge N_0$. Then $L_2(A)$ is irrational. (This gives an elementary, Lean-certified base-$2$ specialization of Luca--Tachiya~\cite[Theorem~1.1]{LucaTachiya2014}, subsuming all infinite arithmetic progressions $\{n \ge 1 : n \equiv r \pmod{D}\}$ and recovering Erd\H{o}s~\cite{Erdos1948} at base $2^D$ when $A = D \N_{>0}$.)
+  \item \emph{Squarefree integers in arithmetic progressions:} For any $r \in \N$ such that $A_{D,r}^{\mathrm{sf}} := \{n \in \N_{>0} : n \text{ squarefree},\, n \equiv r \pmod{D}\}$ is infinite, $L_2(A_{D,r}^{\mathrm{sf}})$ is irrational. (The modulus $D = 1$ case recovers the irrationality result of Duverney--Tachiya~\cite{DuverneyTachiya2019} for squarefree integers; general $D \ge 2$ extends to infinite squarefree residue classes.)
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Zero-Density Sums of Two Squares and Binary Quadratic Norm Forms]\label{thm:norm-forms}
+For every $k \in \N$, set $N_k := \{n \in \N_{>0} : \exists x, y \in \N,\; n = x^2 + k y^2\}$.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Sums of two squares:} $L_2(N_1) = \sum_{n \ge 1,\, n = a^2 + b^2} 1/(2^n - 1)$ is irrational. (This treats the unweighted indicator $1_{N_1}$, contrasting with Chowla's weighted series $\sum r(n)/t^n$~\cite{Chowla1947}, and is also recovered by part~(b) at $(k, D) = (1, 4)$ and by Theorem~\ref{thm:monoids-parity}(c) at $(D, k, \mathrm{Bad}) = (4, 2, \{3\})$.)
+  \item \emph{General binary norm forms:} For any $k \in \N$ (effective domain $k \ge 1$, since no prime is a square) and $D \ge 1$, if every prime $p \equiv 1 \pmod{D}$ admits a representation $p = u^2 + k v^2$ with $u, v \in \N$, then $L_2(N_k)$ is irrational.
+  \item \emph{Norm form $x^2 + 2y^2$:} $L_2(N_2)$ is irrational.
+  \item \emph{Norm form $x^2 + 3y^2$:} $L_2(N_3)$ is irrational.
+  \item \emph{Norm form $x^2 + 4y^2$:} $L_2(N_4)$ is irrational.
+  \item \emph{Norm forms in arithmetic progressions:} Let $k, D_0, D, r \in \N$ with $D \ge 1$ and $D_0 \mid D$ (effective domain $k \ge 1$). Suppose every prime $p \equiv 1 \pmod{D_0}$ has the form $u^2 + k v^2$, and suppose $N_{k, D, r} := \{n \in N_k : n \equiv r \pmod{D}\}$ is infinite. Then $L_2(N_{k, D, r})$ is irrational. (Setting $k = 1$ and $D_0 = 4$ gives sums of two squares in any infinite arithmetic progression modulo $4m$, i.e., $4 \mid D$.)
+  \item \emph{Finite symmetric-difference stability:} Under the hypotheses of part~(b), for every subset $A \subseteq \N_{>0}$ such that $A \SymDiff N_k$ is finite, $L_2(A)$ is irrational.
+\end{enumerate}
+\end{theorem}
+
+By Landau's theorem~\cite{Landau1908}, $|N_1 \cap [1, X]| \sim c X / \sqrt{\log X}$, so $N_1$ (and similarly $N_2, N_3, N_4$) has asymptotic density $0$; yet its reciprocal sum diverges because $\sum_{n \in N_k} 1/n \ge \prod_{p \equiv 1 \pmod{D}} (1 + 1/p) = \infty$, placing Theorem~\ref{thm:norm-forms} squarely outside the reciprocal-summable regime of~\cite{Cook2026a,Cook2026b}.
+
+\begin{theorem}[Prime-Exponent Predicates, $S(Q_D)$ Monoids, Modular Exponent Divisibility, and Cofinite Prime Parity-Flip]\label{thm:monoids-parity}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Local prime-exponent predicates with modulus constraint:} Let $D \ge 1$, let $P$ be a predicate on $\N \times \N$ satisfying $P(p, 0) \iff P(p, 1)$ for every prime $p \equiv 1 \pmod{D}$, and let $R \subseteq \N$. If
+  \[
+    A_{D, P, R} := \{n \in \N_{>0} : (n \bmod D) \in R \;\land\; \forall q \in \PP,\; P(q, v_q(n))\}
+  \]
+  is infinite, then $L_2(A_{D, P, R})$ is irrational.
+  \item \emph{Multiplicative monoids $S(Q_D)$:} For every integer $D \ge 1$, the base-$2$ Lambert subseries $L_2(S(Q_D))$ is irrational. (For $D \ge 3$, $S(Q_D)$ has asymptotic density $0$ with counting function of order $X (\log X)^{1/\varphi(D) - 1}$, while $\sum_{n \in S(Q_D)} 1/n = \prod_{p \equiv 1 \pmod{D}} (1 - 1/p)^{-1} = \infty$; $D = 1$ gives $S(Q_1) = \N_{>0}$ of Erd\H{o}s~\cite{Erdos1948}, and $D = 2$ gives odd positive integers of density $1/2$. Note also that $S(Q_D) = E_{D, 0, \N \setminus \{1 \bmod D\}}$ inside part~(c).)
+  \item \emph{Modular prime-exponent divisibility sets:} For every $D \ge 1$, $k \in \N$, and subset $\mathrm{Bad} \subseteq \N$ with $(1 \bmod D) \notin \mathrm{Bad}$, setting
+  \[
+    E_{D, k, \mathrm{Bad}} := \{n \in \N_{>0} : \forall q \in \PP,\; (q \bmod D) \in \mathrm{Bad} \Rightarrow k \mid v_q(n)\},
+  \]
+  the base-$2$ Lambert subseries $L_2(E_{D, k, \mathrm{Bad}})$ is irrational. In particular, $k = 0$ (where $0 \mid v_q(n) \iff v_q(n) = 0 \iff q \nmid n$) recovers prime-avoidance sets $\{n \ge 1 : \forall q \in \PP,\, q \mid n \Rightarrow (q \bmod D) \notin \mathrm{Bad}\}$, $D = 4$, $k = 2$, $\mathrm{Bad} = \{3\}$ recovers sums of two squares, and $\mathrm{Bad} = \emptyset$ recovers Erd\H{o}s~\cite{Erdos1948}.
+  \item \emph{Cofinite prime parity-flip criterion:} Let $A \subseteq \N_{>0}$ be an infinite set and let $N_0 \in \N$. Suppose that for every prime $p \ge N_0$ and every $a \in \N$ with $p \nmid a$,
+  \[
+    a \in A \iff p a \notin A.
+  \]
+  Then $L_2(A)$ is irrational.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[General Base-$b$ $P$-Smooth Divisible-Gap Criterion]\label{thm:general-base}
+Let $b \ge 2$ be an integer base, let $P \subset \PP$ be a finite set of primes, let $B \subseteq \N$ (effective domain $0 \notin B$, since $0 \in B$ with $0 \le M + W$ forces $0 \mid M$, contradicting $M \ge 3$), and let $A \subseteq \N_{>0}$ be an infinite set satisfying $A \subseteq B \cup S(P)$. Suppose that for every $K \in \N$, there exist $M, m, W \in \N$ with $M \ge 3$, $m \ge 2$, $(\prod_{p \in P} p)^m \mid M$,
+\[
+  \forall n \in B,\quad n \le M + W \implies n \mid M,
+\]
+and
+\[
+  K \bigl(M + \min(W, 2^m - 1) + 2\bigr) < b^{\min(W, 2^m - 1)}.
+\]
+Then $L_b(A) = \sum_{n \in A} 1/(b^n - 1)$ is irrational.
+\end{theorem}
+
+\begin{remark}[Immediate Parity-Flip Instantiations]\label{rem:parity-inst}
+Theorem~\ref{thm:monoids-parity}(d) operates orthogonally to multiplicative invariance: no sufficiently large prime preserves membership; instead every prime $p \ge N_0$ with $p \nmid a$ \emph{flips} membership. Taking $N_0 = 0$, it immediately implies irrationality of $L_2(A)$ for the four classical positive-density parity supports $A = \{n \ge 1 : \omega(n) \text{ even}\}$, $\{n \ge 1 : \omega(n) \text{ odd}\}$, $\{n \ge 1 : \Omega(n) \text{ even}\}$, and $\{n \ge 1 : \Omega(n) \text{ odd}\}$.
+\end{remark}
+
+\begin{remark}[Constructive Witnesses and Scope of Theorem~\ref{thm:general-base}]\label{rem:nonvacuity}
+Theorem~\ref{thm:general-base} admits explicit witnesses in both the reciprocal-summable and divergent-reciprocal regimes:
+\begin{itemize}
+  \item Taking $B = \emptyset$ and any infinite $A \subseteq S(P)$ (where $\sum_{n \in S(P)} 1/n = \prod_{p \in P}(1 - 1/p)^{-1} < \infty$) satisfies the hypothesis for all $b \ge 2$ (e.g., $M = (\prod_{p \in P} p)^m$ and $W = 2^m - 1$ for sufficiently large $m$); this reciprocal-summable subcase overlaps Cook~\cite{Cook2026a,Cook2026b}.
+  \item Going outside reciprocal-summable criteria, define the block union $B_{\mathrm{blk}} := \bigcup_{k=0}^{\infty} [s_k, e_k]$ by $s_0 = 1$, $e_k = (k + 2) s_k$, and $s_{k+1} = (k + 10)\, e_k!$. Then $B_{\mathrm{blk}}$ has upper asymptotic density $1$ (hence $\sum_{n \in B_{\mathrm{blk}}} 1/n = \infty$), and for any fixed finite prime set $P$ and any $K \in \N$, taking $M = e_k!$, $m = \lfloor e_k / \prod_{p \in P} p \rfloor$, and $W = M$ for sufficiently large $k$ satisfies every hypothesis of Theorem~\ref{thm:general-base} for every $b \ge 2$ (since $e_k! \ge 3$, $m \ge 2$, $(\prod_{p \in P} p)^m \mid e_k!$, every $n \in B_{\mathrm{blk}}$ with $n \le 2 e_k! < s_{k+1}$ satisfies $n \le e_k$ and hence $n \mid e_k!$, and $2^m - 1$ grows double-exponentially faster than $\log_b(K e_k!)$). This yields irrationality of $L_b(A)$ for every infinite $A \subseteq B_{\mathrm{blk}} \cup S(P)$ even though $S(P)$ obstructs small-tail arguments.
+\end{itemize}
+(Remark~\ref{rem:parity-inst} and the explicit $B_{\mathrm{blk}}$ witness in Remark~\ref{rem:nonvacuity} are elementary prose verifications not formalized inside \path{anc/Erdos257Core.lean}.)
+\end{remark}
+
+\section{The Elementary Cyclotomic Prime-Window Engine}\label{sec:cyclotomic}
+
+A classical obstacle when extending Erd\H{o}s's 1948 divisor-function method~\cite{Erdos1948} from all primes to a restricted congruence class $Q_D = \{p \in \PP : p \equiv 1 \pmod{D}\}$ is obtaining an abundant supply of primes $p \equiv 1 \pmod{D}$ inside a short window $(k^4, 2^k)$. Rather than appealing to Dirichlet's $L$-functions or the Prime Number Theorem in arithmetic progressions, we obtain an explicit polynomial-vs-exponential prime window $(k^4, 2^k)$ by an entirely elementary valuation analysis of the cyclotomic values
+\[
+  C_D(u) := |\Phi_D(4 D u)| \qquad (D \ge 2,\; u \in \N).
+\]
+
+\begin{lemma}[Basic Arithmetic of $C_D(u)$]\label{lem:cyclo-basic}
+For every integer $D \ge 2$:
+\begin{enumerate}[label=(\alph*)]
+  \item for all $u \in \N$, $\gcd(C_D(u), 4D) = 1$ and $C_D(u) \mid (4Du)^D - 1$;
+  \item for all $u \in \N$, every prime $p \mid C_D(u)$ satisfies $p \equiv 1 \pmod{D}$;
+  \item for all $u \ge 1$, $(4u)^{\varphi(D)} \le C_D(u) \le (8Du)^D$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\Phi_D(0) = 1$ for $D \ge 2$, evaluating $\Phi_D(X) - \Phi_D(0)$ at $X = 4Du$ gives $4Du \mid \Phi_D(4Du) - 1$, so $\gcd(C_D(u), 4D) = 1$. Because $\Phi_D(X) \mid X^D - 1$ in $\Z[X]$, we have $C_D(u) \mid (4Du)^D - 1$.
+
+If $p$ is a prime dividing $C_D(u)$, then $p \nmid D$ and $x := \overline{4Du} \in (\Z/p\Z)^\times$ satisfies $x^D = 1$. If $d := \ord_p(x)$ were a proper divisor of $D$, then $X^D - 1 = (X^d - 1) Q(X)$ with $\Phi_D(X) \mid Q(X)$ in $\Z[X]$ would give $Q(x) = 0$ and $(X^d - 1)(x) = 0$, making $x$ a repeated root of $X^D - 1$ in $\mathbb{F}_p$, contradicting $p \nmid D$ since the derivative $D x^{D-1} \neq 0$ in $\mathbb{F}_p$. Hence $\ord_p(x) = D$, so $D \mid p - 1$ by Lagrange's theorem.
+
+For~(c) ($u \ge 1$), writing $\Phi_D(X) = \prod_{\zeta} (X - \zeta)$ over the $\varphi(D)$ primitive $D$-th roots of unity in $\mathbb{C}$ and using $4Du - 1 \ge 4u$ (as $D \ge 2$, $u \ge 1$) and $4Du + 1 \le 8Du$ gives
+\[
+  (4u)^{\varphi(D)} \le (4Du - 1)^{\varphi(D)} \le |\Phi_D(4Du)| \le (4Du + 1)^{\varphi(D)} \le (8Du)^D. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Hensel Lifting Uniqueness and Prime-Power Counting]\label{lem:cyclo-hensel}
+Let $D \ge 2$, let $p$ be a prime with $p \nmid 4D$, and let $e \ge 1$.
+\begin{enumerate}[label=(\alph*)]
+  \item If $p^{e+1} \mid C_D(u_1)$, $p^{e+1} \mid C_D(u_2)$, and $u_1 \equiv u_2 \pmod{p^e}$, then $u_1 \equiv u_2 \pmod{p^{e+1}}$.
+  \item The number of residues $u \in \{0, \dots, p^e - 1\}$ with $p^e \mid C_D(u)$ is at most $\varphi(D)$.
+  \item For every $U_0 \ge 1$, setting $M := \prod_{u=1}^{U_0} C_D(u)$ and $E_p := \max\{e : p^e \le (8DU_0)^D\}$,
+  \[
+    v_p(M) \le \varphi(D)\bigl(v_p(U_0!) + E_p\bigr).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Set $f(X) := \Phi_D(4DX) \in \Z[X]$. Note that $f(X) \mid (4DX)^D - 1$. Differentiating $(4DX)^D - 1 = f(X) g(X)$ gives
+\[
+  4 D^2 (4DX)^{D-1} = f'(X) g(X) + f(X) g'(X).
+\]
+Whenever $p \mid f(u)$, we have $p \nmid 4D$ and $p \nmid 4Du$ (since $f(0) = 1$), so $p \nmid f'(u)$. Writing $u_2 = u_1 + t p^e$ and expanding $f(u_1 + t p^e) \equiv f(u_1) + t p^e f'(u_1) \pmod{p^{2e}}$ (with $2e \ge e + 1$), the conditions $p^{e+1} \mid f(u_1)$ and $p^{e+1} \mid f(u_2)$ force $p \mid t f'(u_1)$, hence $p \mid t$, proving~(a).
+
+For~(b), the base case $e = 1$ holds because $\Phi_D(4DX)$ has degree $\varphi(D)$ and leading coefficient $(4D)^{\varphi(D)} \not\equiv 0 \pmod{p}$, hence at most $\varphi(D)$ roots in $\mathbb{F}_p$. Induction on $e$ using~(a) shows that each root mod $p^e$ lifts to at most one root mod $p^{e+1}$.
+
+For~(c), each factor $C_D(u)$ ($1 \le u \le U_0$) satisfies $C_D(u) \le (8DU_0)^D$, so $v_p(C_D(u)) \le E_p$. By layer-cake summation over $1 \le e \le E_p$,
+\[
+  v_p(M) = \sum_{e=1}^{E_p} \#\{1 \le u \le U_0 : p^e \mid C_D(u)\}
+  \le \sum_{e=1}^{E_p} \varphi(D)\bigl(\lfloor U_0 / p^e \rfloor + 1\bigr)
+  \le \varphi(D)\bigl(v_p(U_0!) + E_p\bigr),
+\]
+using Legendre's formula $\sum_{e \ge 1} \lfloor U_0 / p^e \rfloor = v_p(U_0!)$.
+\end{proof}
+
+\begin{proposition}[Elementary Cyclotomic Prime-Window Supply]\label{prop:cyclo-window}
+For every integer $D \ge 2$ and every $K \in \N$, there exist $k \ge K$ and a finite set $S \subset \PP$ of cardinality $|S| = \binom{k+1}{2}$ such that every $p \in S$ satisfies $p \equiv 1 \pmod{D}$ and $k^4 < p < 2^k$.
+\end{proposition}
+
+\begin{proof}
+Choose $k \ge \max(K, 5)$ sufficiently large that $(8D)^D k^{12D} < 2^k$. Set $L := k^4$, $U_0 := L^3 = k^{12}$, $U := (8 D U_0)^D = (8D)^D k^{12D} < 2^k$, and $M := \prod_{u=1}^{U_0} C_D(u)$. By Lemma~\ref{lem:cyclo-basic}(c),
+\[
+  4^{U_0 \varphi(D)} (U_0!)^{\varphi(D)} = \prod_{u=1}^{U_0} (4u)^{\varphi(D)} \le M.
+\]
+Factor $M = \prod_{p \mid M} p^{v_p(M)}$. Every prime $p \mid M$ satisfies $p \nmid 4D$, $p \equiv 1 \pmod{D}$ (Lemma~\ref{lem:cyclo-basic}(a)--(b)), and $p \le U < 2^k$. Split the primes dividing $M$ into $p \le L$ and $P_{>L} := \{p \mid M : p > L\}$:
+\begin{itemize}
+  \item For $p \le L$, Lemma~\ref{lem:cyclo-hensel}(c) gives $p^{v_p(M)} \le p^{\varphi(D) v_p(U_0!)} \cdot U^{\varphi(D)}$ since $p^{E_p} \le U$; there are at most $L$ such primes, so their $U$-factors contribute at most $U^{L \varphi(D)}$.
+  \item For $p \in P_{>L}$, each $p > L$ satisfies $v_p(U_0!) \le U_0 / (p - 1) \le U_0 / L$, so Lemma~\ref{lem:cyclo-hensel}(c) gives $p^{v_p(M)} \le U^{\varphi(D)(U_0/L + 1)}$.
+\end{itemize}
+Absorbing the $p^{\varphi(D) v_p(U_0!)}$ factors for $p \le L$ into $(U_0!)^{\varphi(D)}$, cancelling $(U_0!)^{\varphi(D)} > 0$, and taking $\varphi(D)$-th roots yields
+\[
+  2^{2 U_0} = 4^{U_0} \le U^{L + |P_{>L}|(U_0 / L + 1)} \le 2^{k(L + |P_{>L}|(L^2 + 1))}.
+\]
+Comparing exponents of $2$ gives $2 k^{12} \le k(k^4 + |P_{>L}|(k^8 + 1))$. If $|P_{>L}| < k^2$, then $k(k^4 + k^2(k^8 + 1)) = k^{11} + k^5 + k^3 < 2 k^{12}$ for $k \ge 5$, a contradiction. Therefore $|P_{>L}| \ge k^2 \ge \binom{k+1}{2}$, and any subset $S \subseteq P_{>L}$ of size $\binom{k+1}{2}$ satisfies the conclusion.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:qd-master}}\label{subsec:proof-qd}
+
+For any $A \subseteq \N_{>0}$ and $M \in \N$, define the shifted divisor tail
+\[
+  T_2(A, M) := \sum_{j=0}^{\infty} \frac{d_A(M + 1 + j)}{2^{j+1}},
+\]
+so that $L_2(A) = T_2(A, 0)$ and $2^M L_2(A) - T_2(A, M) \in \N$ for every $M \in \N$. Consequently, if for every integer $q \ge 1$ there exists $M \in \N$ with $0 < \{T_2(A, M)\} < 1/q$ (where $\{x\} := x - \lfloor x \rfloor$ is the fractional part), then $L_2(A)$ is irrational: for $L_2(A) = p/q$ we would have $q \cdot 2^M L_2(A) \in \Z$, hence $q \cdot T_2(A, M) \in \Z$, contradicting $0 < q \{T_2(A, M)\} < 1$.
+
+Now let $D \ge 1$, let $A \subseteq \N_{>0}$ be infinite, and assume $a \in A \iff pa \in A$ for all primes $p \equiv 1 \pmod{D}$ with $p \nmid a$. Replace $D$ by $2D \ge 2$ (noting $p \equiv 1 \pmod{2D}$ implies $p \equiv 1 \pmod{D}$). Given $q \ge 1$, apply Proposition~\ref{prop:cyclo-window} to $2D$ with $K = \max(36, q)$ to obtain $k \ge \max(36, q)$ and $\binom{k+1}{2}$ distinct primes $p_0 < p_1 < \dots < p_{\binom{k+1}{2}-1}$ in $(k^4, 2^k)$ all congruent to $1 \pmod{2D}$. Partition these primes into $k$ disjoint blocks $S_0, S_1, \dots, S_{k-1}$ with $|S_j| = j + 1$. Set $P := \prod_i p_i^2$ and $B := k^2(k+1) + 2$; since $p_i < 2^k$ and $2\binom{k+1}{2} = k(k+1)$, we have $2P \le 2^B$ and $k + 2B < k^4 < p_i$ for all $i$.
+
+By the Chinese Remainder Theorem, choose $r_0 \in [0, P)$ such that
+\[
+  r_0 \equiv p - (j + 1) \pmod{p^2} \qquad \text{for every } 0 \le j < k \text{ and every } p \in S_j.
+\]
+For every $u \in \{1, \dots, P\}$, putting $M_u := P u + r_0$:
+\begin{enumerate}
+  \item For each $0 \le j < k$ and $p \in S_j$, we have $M_u + 1 + j \equiv p \pmod{p^2}$, so $p \parallel (M_u + 1 + j)$. By the multiplicative invariance hypothesis, pairing divisors $d \mid m'$ with $pd \mid pm'$ (for $p \nmid m'$) yields $d_A(p m') = 2 d_A(m')$, and iterating over the $j + 1$ distinct exact prime factors in $S_j$ forces $2^{j+1} \mid d_A(M_u + 1 + j)$. Thus the $k$-term head sum $\sum_{j=0}^{k-1} d_A(M_u + 1 + j) / 2^{j+1}$ is a natural number.
+  \item For each $0 \le r < 2B$, every $p \in S_j$ satisfies $M_u + k + 1 + r \equiv p + (k + r - j) \pmod{p}$, and since $0 < k + r - j < k + 2B < p$, we have $\gcd(P, r_0 + k + 1 + r) = 1$.
+  \item Averaging the full divisor function $\tau(P u + c)$ over $u \in \{1, \dots, P\}$ for $\gcd(P, c) = 1$ and $c \le 2P \le 2^B$ via Dirichlet's hyperbola bound $\tau(n) \le 2 \sum_{a \le 2P,\, a \mid n} 1$ (valid since $P u + c \le P^2 + 2P \le (2P)^2$), using $\#\{1 \le u \le P : a \mid (Pu + c)\} \le P/a + 1$ (for $\gcd(a, P) = 1$, and $0$ otherwise) to get
+  \[
+    \frac{1}{P} \sum_{u=1}^{P} \tau(Pu + c)
+    \le 2 \sum_{a=1}^{2P} \frac{1}{a} + 4
+    \le 2 \sum_{a=1}^{2^B} \frac{1}{a} + 4
+    \le 2(B + 1) + 4 = 2B + 6
+  \]
+  (since $2P \le 2^B$ and $\sum_{a=1}^{2^B} 1/a \le B + 1$), and summing over $0 \le r < 2B$ with weights $2^{-(r+1)}$ yields
+  \[
+    \frac{1}{P} \sum_{u=1}^{P} \sum_{r=0}^{2B-1} \frac{\tau(P u + r_0 + k + 1 + r)}{2^{r+1}} \le 2B + 6.
+  \]
+  Hence there exists $u \in \{1, \dots, P\}$ whose near-tail is at most $2B + 6$, while the far tail beyond $2B$ is bounded by $(M_u + k + 2B + 2) / 2^{2B} \le 1$.
+\end{enumerate}
+For this choice of $M = M_u$, $T_2(A, M) = N + T_2(A, M + k) / 2^k$ for some $N \in \N$, with
+\[
+  0 < \frac{T_2(A, M + k)}{2^k} \le \frac{T_2(\N_{>0}, M + k)}{2^k} \le \frac{2B + 7}{2^k} < \frac{1}{q} \le 1
+\]
+(as $k \ge \max(36, q)$ ensures $k(2(k^2(k+1)+2) + 7) < 2^k$). Thus $0 < \{T_2(A, M)\} < 1/q$, proving Theorem~\ref{thm:qd-master}(a).
+
+Theorem~\ref{thm:qd-master}(b) follows by shifting to the periodic support $B := \{n \ge 1 : n + N_0 D \in A\}$: since $A \SymDiff B \subseteq \{0, \dots, N_0 - 1\}$ is finite, $L_2(A) - L_2(B) \in \Q$, and for $B$ periodicity $a \in B \iff a + D \in B$ implies $a \in B \iff pa \in B$ whenever $p \equiv 1 \pmod{D}$ (writing $p = 1 + tD$, so $pa = a + (ta)D$). Theorem~\ref{thm:qd-master}(c) follows immediately from part~(a): if $p \equiv 1 \pmod{D}$ is prime and $p \nmid a$, then $\gcd(p, a) = 1$, so $pa$ is squarefree if and only if $a$ is squarefree, and $pa \equiv a \pmod{D}$.
+
+\section{Binary Quadratic Norm Forms and Prime-Exponent Supports}\label{sec:norm-forms}
+
+\subsection{Norm-Form Composition and Thue Descent (Theorem~\ref{thm:norm-forms})}\label{subsec:norm-proofs}
+
+The key algebraic ingredient lifting binary quadratic norm forms into Theorem~\ref{thm:qd-master}(a) is the following exact prime-factor equivalence.
+
+\begin{lemma}[Norm-Form Prime Invariance]\label{lem:norm-iff}
+Let $k \in \N$, let $p$ be a prime with a representation $p = u^2 + k v^2$ ($u, v \in \N$), and let $n \in \N$. Then $n \in \{x^2 + k y^2 : x, y \in \N\}$ if and only if $pn \in \{x^2 + k y^2 : x, y \in \N\}$.
+\end{lemma}
+
+\begin{proof}
+The forward direction is Brahmagupta's identity:
+\[
+  (u^2 + k v^2)(x^2 + k y^2) = (ux - kvy)^2 + k(uy + vx)^2.
+\]
+For the converse, suppose $pn = a^2 + k b^2$. Then
+\[
+  (va - ub)(va + ub) = v^2(a^2 + kb^2) - (u^2 + kv^2)b^2 = p(v^2 n - b^2).
+\]
+Since $p$ is prime, choosing a sign $b' \in \{b, -b\}$ gives $p \mid va - ub'$. Writing $va - ub' = p B$, the identity
+\[
+  (ua + k v b')^2 + k (va - u b')^2 = (u^2 + k v^2)(a^2 + k (b')^2) = p^2 n
+\]
+implies $p \mid (ua + kvb')^2$, hence $p \mid ua + kvb'$. Writing $ua + kvb' = p A$ and cancelling $p^2$ yields $n = A^2 + k B^2 = |A|^2 + k |B|^2$.
+\end{proof}
+
+Combining Lemma~\ref{lem:norm-iff} with Theorem~\ref{thm:qd-master}(a) immediately proves Theorem~\ref{thm:norm-forms}(b) (since $N_k$ contains all positive squares $(m+1)^2$, hence is infinite), Theorem~\ref{thm:norm-forms}(f) (noting $p \equiv 1 \pmod{D}$ implies $p \equiv 1 \pmod{D_0}$ and $pa \equiv a \pmod{D}$), and Theorem~\ref{thm:norm-forms}(g) (since finite symmetric differences alter $L_2(A)$ by a rational number).
+
+To obtain the explicit closed-form theorems for $k \in \{1, 2, 3, 4\}$:
+\begin{itemize}
+  \item \textbf{$k = 1$ (Theorem~\ref{thm:norm-forms}(a)):} Every prime $p \equiv 1 \pmod{4}$ satisfies $p = u^2 + v^2$ by Fermat's two-squares theorem.
+  \item \textbf{$k = 4$ (Theorem~\ref{thm:norm-forms}(e)):} Writing $p = x^2 + y^2$ for $p \equiv 1 \pmod{4}$, parity forces one of $x, y$ to be even and the other odd, so $p = u^2 + 4v^2$.
+  \item \textbf{$k = 2, 3$ (Theorem~\ref{thm:norm-forms}(c)--(d)):} Using cyclicity of $(\Z/p\Z)^\times$:
+  \begin{itemize}
+    \item For $p \equiv 1 \pmod{3}$, an element $\omega \in (\Z/p\Z)^\times$ of order $3$ satisfies $\omega^2 + \omega + 1 = 0$, so $c := 2\omega + 1$ satisfies $c^2 + 3 \equiv 0 \pmod{p}$.
+    \item For $p \equiv 1 \pmod{8}$, an element $\zeta \in (\Z/p\Z)^\times$ of order $8$ satisfies $\zeta^4 + 1 = 0$, so $w := \zeta^3 + \zeta$ satisfies $w^2 + 2 = (\zeta^2 + 2)(\zeta^4 + 1) = 0$ in $\mathbb{F}_p$.
+  \end{itemize}
+  By Thue's pigeonhole lemma applied to $(x, y) \mapsto x + c y \pmod{p}$ on $\{0, \dots, \lfloor \sqrt{p} \rfloor\}^2$ (which has $(\lfloor \sqrt{p} \rfloor + 1)^2 > p$ pairs), there exist $a, b \in \N$ with $0 < a^2 + k b^2 < (k+1) p$ and $p \mid a^2 + k b^2$, so $a^2 + k b^2 = m p$ with $1 \le m \le k$.
+  \begin{itemize}
+    \item When $k = 2$, $m \in \{1, 2\}$; if $m = 2$, then $2 \mid a$, and writing $a = 2a'$ gives $p = b^2 + 2(a')^2$.
+    \item When $k = 3$, $m \in \{1, 2, 3\}$; the case $m = 2$ is impossible modulo $4$ because $a^2 + 3b^2 \not\equiv 2 \pmod{4}$ while $2p \equiv 2 \pmod{4}$ (as $p$ is odd), and if $m = 3$, then $3 \mid a$, so writing $a = 3a'$ gives $p = b^2 + 3(a')^2$.
+  \end{itemize}
+\end{itemize}
+
+\subsection{Prime-Exponent Monoids and Parity-Flip (Theorem~\ref{thm:monoids-parity})}\label{subsec:monoid-parity}
+
+For Theorem~\ref{thm:monoids-parity}(a), if $p \equiv 1 \pmod{D}$ is prime and $p \nmid a$ ($a \ge 1$), then $(pa) \bmod D = a \bmod D$, $v_p(a) = 0$, $v_p(pa) = 1$, and $v_q(pa) = v_q(a)$ for all primes $q \neq p$. The hypothesis $P(p, 0) \iff P(p, 1)$ therefore yields $a \in A_{D,P,R} \iff pa \in A_{D,P,R}$, and Theorem~\ref{thm:qd-master}(a) applies directly. For Theorem~\ref{thm:monoids-parity}(b) and~(c), Proposition~\ref{prop:cyclo-window} (for $D \ge 2$, and $p = 2$ for $D = 1$) elementarily exhibits a prime $p \equiv 1 \pmod{D}$; its powers $p^m$ ($m \ge 0$) all lie in $S(Q_D)$ and in $E_{D,k,\mathrm{Bad}}$ (since $p \bmod D = 1 \bmod D \notin \mathrm{Bad}$, every prime $q$ with $q \bmod D \in \mathrm{Bad}$ satisfies $q \neq p$ and hence $v_q(p^m) = 0$, divisible by $k$), proving both sets infinite without invoking analytic Dirichlet $L$-functions. Theorem~\ref{thm:monoids-parity}(b) then follows from Theorem~\ref{thm:qd-master}(a), and Theorem~\ref{thm:monoids-parity}(c) follows from part~(a) by taking $R = \N$ and $P(q, e) := ((q \bmod D) \in \mathrm{Bad} \Rightarrow k \mid e)$.
+
+For Theorem~\ref{thm:monoids-parity}(d), suppose $a \in A \iff pa \notin A$ for all primes $p \ge N_0$ with $p \nmid a$. For any such prime $p$ and any $m' \ge 1$ with $p \nmid m'$, the divisors of $pm'$ partition into disjoint pairs $\{d, pd\}$ ($d \mid m'$), and the parity-flip hypothesis forces \emph{exactly one} member of each pair to lie in $A$. Hence
+\[
+  d_A(p m') = \tau(m').
+\]
+Consequently, if $S$ is a nonempty finite set of primes $\ge N_0$ with $p \parallel m$ for all $p \in S$, picking any single $p_0 \in S$ and writing $m = p_0 m'$ leaves $|S| - 1$ distinct exact prime factors of $m'$, yielding $2^{|S|-1} \mid \tau(m') = d_A(m)$. Applying the Erd\H{o}s~1948 universal CRT-plus-averaging window with parameter $4q$ and prime lower bound $N_0$ produces $k \ge 2$ and $M$ such that $M + 1 + j$ has $j + 1$ distinct exact prime factors $\ge N_0$ for all $0 \le j < k$ and $T_2(\N_{>0}, M + k)/2^k < 1/(4q)$. Shifting to $M' := M + 1$ and $k' := k - 1$ gives $2^{j+1} \mid d_A(M' + 1 + j)$ for all $0 \le j < k'$ and
+\[
+  0 < \frac{T_2(A, M' + k')}{2^{k'}} \le 2 \cdot \frac{T_2(\N_{>0}, M + k)}{2^k} < \frac{2}{4q} < \frac{1}{q},
+\]
+so $0 < \{T_2(A, M')\} < 1/q$, proving $L_2(A)$ irrational.
+
+\section{General Base-\texorpdfstring{$b$}{b} \texorpdfstring{$P$}{P}-Smooth Divisible Gaps (Theorem~\ref{thm:general-base})}\label{sec:general-base}
+
+Let $b \ge 2$ be any integer base and let $A \subseteq \N_{>0}$. Define the base-$b$ shifted divisor tail
+\[
+  T_b(A, M) := \sum_{k=0}^{\infty} \frac{d_A(M + k + 1)}{b^{k+1}}.
+\]
+By absolute convergence of the double series $\sum_{n \in A} \sum_{r=1}^{\infty} b^{-nr} = \sum_{m=1}^{\infty} d_A(m) b^{-m}$, we have $L_b(A) = T_b(A, 0)$, and multiplying the first $M$ terms by $b^M$ yields an integer $N \in \N$ such that
+\begin{equation}\label{eq:base-b-shift}
+  T_b(A, M) = b^M L_b(A) - N.
+\end{equation}
+
+Split $A = A_{\mid M} \sqcup A_{\nmid M}$ where $A_{\mid M} := \{n \in A : n \mid M\}$ and $A_{\nmid M} := \{n \in A : n \nmid M\}$. Since $d_{A_{\mid M}}(M + k) = d_{A_{\mid M}}(k)$ for all $k \ge 1$, we have $T_b(A_{\mid M}, M) = L_b(A_{\mid M})$, and therefore
+\begin{equation}\label{eq:tail-diff}
+  T_b(A, M) - L_b(A) = T_b(A_{\nmid M}, M) - L_b(A_{\nmid M}).
+\end{equation}
+Under the hypotheses of Theorem~\ref{thm:general-base} ($A \subseteq B \cup S(P)$, $M \ge 3$, $m \ge 2$, $Q^m \mid M$ where $Q := \prod_{p \in P} p$, and $\forall n \in B,\, n \le M + W \Rightarrow n \mid M$):
+\begin{itemize}
+  \item Every $s \in S(P)$ with $s \nmid M$ has some prime $p \in P$ with $v_p(s) > v_p(M) \ge m$, so $p^m \mid s$ and $p^m \mid M$. Hence $p^m \mid (M \bmod s)$ and $M \bmod s \neq 0$, forcing $M \bmod s \ge p^m \ge 2^m$. Moreover, if $s \mid M + k$ with $k \ge 1$, then $p^m \mid s$ and $p^m \mid M$ force $p^m \mid k$, so $k \ge p^m \ge 2^m$; thus no $s \in S(P) \cap A_{\nmid M}$ divides $M + k$ for any $1 \le k \le 2^m - 1$.
+  \item No $n \in B \cap A_{\nmid M}$ divides $M + k$ for $1 \le k \le W$, since any such $n$ satisfies $n \le M + W$ and hence $n \mid M$.
+\end{itemize}
+Setting $L := \min(W, 2^m - 1)$, we conclude $d_{A_{\nmid M}}(M + k) = 0$ for all $1 \le k \le L$. Using $d_{A_{\nmid M}}(m') \le m'$ and $\sum_{j=0}^{\infty} (j+1) b^{-j-1} = b / (b - 1)^2$,
+\[
+  T_b(A_{\nmid M}, M)
+  = \sum_{j=0}^{\infty} \frac{d_{A_{\nmid M}}(M + L + j + 1)}{b^{L + j + 1}}
+  \le \frac{M + L + 2}{b^L}.
+\]
+On the other hand, since $A$ is infinite, $A_{\nmid M}$ is nonempty; let $n_0 := \min A_{\nmid M}$ and put $r_0 := n_0 - (M \bmod n_0) \in \{1, \dots, n_0 - 1\}$, so $n_0 \mid M + r_0$. If $n_0 \in S(P)$, then $M \bmod n_0 \ge 2^m \ge 4$, so $n_0 - r_0 \ge 4$ and $b^{n_0 - r_0} \ge b^4 > 4$; if $n_0 \in B$, then $n_0 > M \ge 3$ gives $M \bmod n_0 = M \ge 3$, so $n_0 - r_0 \ge 3$ and $b^{n_0 - r_0} \ge b^3 > 4$. In either case,
+\[
+  T_b(A_{\nmid M}, M) \ge \frac{1}{b^{r_0}} > \frac{4}{b^{n_0}} \ge L_b(A_{\nmid M}),
+\]
+so $T_b(A, M) - L_b(A) > 0$.
+
+If $L_b(A) = p / q \in \Q$ with $q \ge 1$, applying the gap hypothesis at $K = q$ gives, via~\eqref{eq:base-b-shift} and~\eqref{eq:tail-diff}, an integer $z = q(T_b(A, M) - L_b(A)) = (b^M - 1)p - qN \in \Z$ satisfying
+\[
+  0 < z \le q \cdot T_b(A_{\nmid M}, M) \le \frac{q(M + L + 2)}{b^L} < 1,
+\]
+a contradiction.
+
+\section{Formal Verification in Lean~4 and Remaining Open Obstructions}\label{sec:formal}
+
+All fifteen theorems stated in Section~\ref{subsec:statements} are formalized and machine-checked in Lean~4 (Mathlib, toolchain \path{leanprover/lean4:v4.35.0-rc2}) inside the self-contained ancillary module \path{anc/Erdos257Core.lean}, which is identical byte-for-byte to \path{Solution.lean} in the accompanying Palomar Registry repository (paired with the pure-Mathlib statement interface \path{Challenge.lean} and Comparator manifest). To reproduce the kernel check from \path{anc/}, run \texttt{lake exe cache get} and \texttt{lake build Erdos257Core} using Lean~4.35's \texttt{module} system pinned in \path{anc/lean-toolchain} and \path{anc/lake-manifest.json}.
+
+\begin{itemize}
+  \item \textbf{Zero custom definitions in the statement surface:} Every theorem in \path{Challenge.lean} is stated directly in standard Mathlib primitives (irrationality, infinite sums, primality, modular congruence, squarefreeness, prime factorization, symmetric difference, and finite products) with zero custom definitions.
+  \item \textbf{Kernel and axiom verification:} The file \path{anc/Erdos257Core.lean} contains $160$ private helper declarations and $15$ public theorems ($4{,}253$ lines), builds with zero errors and zero warnings under warnings-as-errors, contains zero unfinished proofs, unsafe constructs, or custom axioms, uses completely elementary proofs (including Proposition~\ref{prop:cyclo-window} in place of Mathlib's analytic Dirichlet theorem), and depends strictly on Lean's three standard axioms (propositional extensionality, classical choice, and quotient soundness) for all $15$ theorems.
+  \item \textbf{Verification boundary:} The Lean~4 kernel verifies only the fifteen formal theorem statements in Table~\ref{tab:lean-map} and their proofs in \path{anc/Erdos257Core.lean}. All informal prose exposition, literature comparisons, Remark~\ref{rem:parity-inst}, and all of Remark~\ref{rem:nonvacuity} (including the $B_{\mathrm{blk}}$ witness) were audited by the author and the author's local automated LLM-assisted pre-submission audit rather than formalized in Lean. No independent human peer refereeing has occurred.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Paper Result} & \textbf{Lean Declaration (\texttt{Erdos257.*})} & \textbf{Regime / Summary} \\
+\midrule
+Thm.~\ref{thm:qd-master}(a) & \texttt{irrational\_of\_prime\_mod\_one\_invariant} & Master $Q_D$-invariance (base $2$) \\
+Thm.~\ref{thm:qd-master}(b) & \texttt{irrational\_of\_eventually\_periodic} & Eventually periodic supports (cf.~\cite{LucaTachiya2014}) \\
+Thm.~\ref{thm:qd-master}(c) & \texttt{irrational\_squarefree\_mod\_ap} & Squarefree APs mod $D$ (cf.~\cite{DuverneyTachiya2019}) \\
+\midrule
+Thm.~\ref{thm:norm-forms}(a) & \texttt{irrational\_sum\_two\_squares} & Sums of two squares (density $0$) \\
+Thm.~\ref{thm:norm-forms}(b) & \texttt{irrational\_norm\_form\_of\_mod\_one\_rep} & General $x^2 + k y^2$ under rep.\ mod $D$ \\
+Thm.~\ref{thm:norm-forms}(c) & \texttt{irrational\_x2\_add\_2y2} & Explicit $x^2 + 2y^2$ (density $0$) \\
+Thm.~\ref{thm:norm-forms}(d) & \texttt{irrational\_x2\_add\_3y2} & Explicit $x^2 + 3y^2$ (density $0$) \\
+Thm.~\ref{thm:norm-forms}(e) & \texttt{irrational\_x2\_add\_4y2} & Explicit $x^2 + 4y^2$ (density $0$) \\
+Thm.~\ref{thm:norm-forms}(f) & \texttt{irrational\_norm\_form\_mod\_ap} & Norm forms $x^2 + k y^2$ in APs mod $D$ \\
+Thm.~\ref{thm:norm-forms}(g) & \texttt{irrational\_symmDiff\_finite\_norm\_form} & Finite edit stability ($A \subseteq \N_{>0}$) \\
+\midrule
+Thm.~\ref{thm:monoids-parity}(a) & \texttt{irrational\_prime\_exp\_pred\_mod} & Local $P(q, v_q(n))$ with $n \bmod D \in R$ \\
+Thm.~\ref{thm:monoids-parity}(b) & \texttt{irrational\_primes\_mod\_one\_monoid} & Monoid $S(Q_D)$ (density $0$ for $D \ge 3$) \\
+Thm.~\ref{thm:monoids-parity}(c) & \texttt{irrational\_div\_exp\_mod\_set} & Modular $k \mid v_q(n)$ ($k = 0$: avoidance) \\
+Thm.~\ref{thm:monoids-parity}(d) & \texttt{irrational\_of\_cofinite\_prime\_parity\_flip} & Cofinite parity-flip ($\omega, \Omega$ parity) \\
+\midrule
+Thm.~\ref{thm:general-base} & \texttt{irrational\_base\_b\_of\_smooth\_divisible\_gaps} & Base $b \ge 2$ $P$-smooth divisible gaps \\
+\bottomrule
+\end{tabular}
+\caption{Exact correspondence between paper theorems and pure-Mathlib Lean~4 declarations in \texttt{anc/Erdos257Core.lean}.}
+\label{tab:lean-map}
+\end{table}
+
+\subsection*{What Remains Open}
+Conjecture~\ref{conj:257} remains open for arbitrary divergent-reciprocal supports $A \subseteq \N_{>0}$ lacking multiplicative invariance, parity-flip symmetry, or smooth divisible gaps. A concrete open benchmark lying outside both the four elementary engines above and the reciprocal-summable regime of~\cite{Cook2026a,Cook2026b} is the positive-density support $A = \{n \ge 1 : \omega(n) \equiv 0 \pmod{3}\}$ (or an unstructured positive-relative-density subset of $\PP$). Note that the full prime support $A = \PP$, where $L_2(\PP) = \sum_{n=1}^{\infty} \omega(n)/2^n$, also lies outside these elementary Chowla--Erd\H{o}s engines (since $d_{\PP}(pm') = d_{\PP}(m') + 1$ rather than $2 d_{\PP}(m')$), though it was recently settled analytically by Tao and Ter\"av\"ainen~\cite{TaoTeravainen2025} using quantitative two-point correlations and high-dimensional sieves. Extending the $Q_D$-invariance engine from base $2$ to arbitrary bases $b \ge 2$ via higher exact prime powers $p^{b-1} \parallel m$ is a natural intermediate step for \emph{full prime-power-invariant} supports ($a \in A \iff p^e a \in A$ for all $0 \le e \le b - 1$ when $p \nmid a$, such as binary norm forms $N_k$ and $S(Q_D)$, though not coprime-only invariant supports such as squarefree integers).
+
+\section*{Acknowledgements}
+The author thanks the Lean~4 and Mathlib communities and Thomas Bloom's Erd\H{o}s Problems database~\cite{BloomErdos257}. We gratefully acknowledge the prior Palomar Registry formalizations of reciprocal-summable all-base irrationality and extensions for Erd\H{o}s Problem~\#257 by Will Cook~\cite{Cook2026a,Cook2026b} (Apache-2.0); those entries were inspected for technique inspiration on carry/block arguments without copying code, and all results in the present work were developed independently. Exploratory theorem discovery and Lean~4 proof search were conducted using the author's human-in-the-loop AI-assisted proving harness; the fifteen selected theorems and their formal proofs in \path{anc/Erdos257Core.lean} were independently machine-checked by the Lean~4 kernel (standard axioms only), while the informal prose proofs, literature comparisons, and Remarks~\ref{rem:parity-inst}--\ref{rem:nonvacuity} were audited by the author and the author's local automated LLM-assisted pre-submission audit rather than formalized in Lean. No independent human peer refereeing has occurred.
+
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{14}
+
+\bibitem{BloomErdos257}
+Thomas~F. Bloom, \emph{{Erd{\H{o}}s} {Problem} \#257},
+  \url{https://www.erdosproblems.com/257}, 2026.
+
+\bibitem{Borwein1991}
+Peter~B. Borwein, \emph{On the irrationality of $\sum \frac{1}{q^n + r}$},
+  Journal of Number Theory \textbf{37} (1991), no.~3, 253--259,
+  \href{https://doi.org/10.1016/S0022-314X(05)80041-1}{\nolinkurl{doi:10.1016/S0022-314X(05)80041-1}}.
+
+\bibitem{Borwein1992}
+\bysame, \emph{On the irrationality of certain series}, Mathematical
+  Proceedings of the Cambridge Philosophical Society \textbf{112} (1992),
+  no.~1, 141--146,
+  \href{https://doi.org/10.1017/S030500410007081X}{\nolinkurl{doi:10.1017/S030500410007081X}}.
+
+\bibitem{Chowla1947}
+Sarvadaman Chowla, \emph{On series of the {L}ambert type which assume
+  irrational values for rational values of the argument}, Proceedings of the
+  National Institute of Sciences of India \textbf{13} (1947), 171--173.
+
+\bibitem{Cook2026a}
+Will Cook, \emph{{Erd{\H{o}}s} \#257: irrationality for every
+  reciprocal-summable support and every integer base}, Palomar Registry entry
+  \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-21-000018}{PALOMAR-2026-10-21-000018}
+  (Apache-2.0; \path{wcook04/plectis-erdos-lean}, commit \path{c39cea6a9767}),
+  2026.
+
+\bibitem{Cook2026b}
+\bysame, \emph{{Erd{\H{o}}s} problem \#257: all base irrationality of the
+  reciprocal {M}ersenne subseries for every infinite reciprocal summable
+  support, with weighted mass and positive cover extensions, achievement set
+  geometry, and exact greedy membership criteria}, Palomar Registry entry
+  \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-21-000020}{PALOMAR-2026-10-21-000020}
+  (Apache-2.0; \path{wcook04/plectis-erdos-lean}, commit \path{52f29ad173b0}),
+  2026.
+
+\bibitem{Duverney1996}
+Daniel Duverney, \emph{{\`A} propos de la s{\'e}rie $\sum_{n=1}^{+\infty}
+  \frac{x^n}{q^n - 1}$}, Journal de Th{\'e}orie des Nombres de Bordeaux
+  \textbf{8} (1996), no.~1, 173--181,
+  \href{https://doi.org/10.5802/jtnb.163}{\nolinkurl{doi:10.5802/jtnb.163}}.
+
+\bibitem{DuverneyTachiya2019}
+Daniel Duverney and Yohei Tachiya, \emph{Refinement of the
+  {C}howla--{E}rd{\H{o}}s method and linear independence of certain {L}ambert
+  series}, Forum Mathematicum \textbf{31} (2019), no.~6, 1557--1566,
+  \href{https://doi.org/10.1515/forum-2018-0299}{\nolinkurl{doi:10.1515/forum-2018-0299}}.
+
+\bibitem{Erdos1948}
+Paul Erd{\H{o}}s, \emph{On arithmetical properties of {L}ambert series},
+  Journal of the Indian Mathematical Society (New Series) \textbf{12} (1948),
+  63--66.
+
+\bibitem{Erdos1968}
+\bysame, \emph{On the irrationality of certain series}, The Mathematics Student
+  \textbf{36} (1968), 222--226.
+
+\bibitem{Erdos1988}
+\bysame, \emph{On the irrationality of certain series: problems and results},
+  New Advances in Transcendence Theory (Alan Baker, ed.), Cambridge University
+  Press, Cambridge, 1988, pp.~102--109,
+  \href{https://doi.org/10.1017/CBO9780511897184.009}{\nolinkurl{doi:10.1017/CBO9780511897184.009}}.
+
+\bibitem{Landau1908}
+Edmund Landau, \emph{{\"U}ber die {E}inteilung der positiven ganzen {Z}ahlen in
+  vier {K}lassen nach der {M}indestzahl der zu ihrer additiven
+  {Z}usammensetzung erforderlichen {Q}uadrate}, Archiv der Mathematik und Physik
+  (3) \textbf{13} (1908), 305--312.
+
+\bibitem{LucaTachiya2014}
+Florian Luca and Yohei Tachiya, \emph{Irrationality of {L}ambert series
+  associated with a periodic sequence}, International Journal of Number Theory
+  \textbf{10} (2014), no.~3, 623--636,
+  \href{https://doi.org/10.1142/S1793042113501121}{\nolinkurl{doi:10.1142/S1793042113501121}}.
+
+\bibitem{TaoTeravainen2025}
+Terence Tao and Joni Ter{\"a}v{\"a}inen, \emph{Quantitative correlations and
+  some problems on prime factors of consecutive integers},
+  \href{https://arxiv.org/abs/2512.01739}{arXiv:2512.01739}, 2025.
+
+\end{thebibliography}
+
+\end{document}

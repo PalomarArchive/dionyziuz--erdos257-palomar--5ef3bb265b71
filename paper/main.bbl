@@ -1,0 +1,89 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{14}
+
+\bibitem{BloomErdos257}
+Thomas~F. Bloom, \emph{{Erd{\H{o}}s} {Problem} \#257},
+  \url{https://www.erdosproblems.com/257}, 2026.
+
+\bibitem{Borwein1991}
+Peter~B. Borwein, \emph{On the irrationality of $\sum \frac{1}{q^n + r}$},
+  Journal of Number Theory \textbf{37} (1991), no.~3, 253--259,
+  \href{https://doi.org/10.1016/S0022-314X(05)80041-1}{\nolinkurl{doi:10.1016/S0022-314X(05)80041-1}}.
+
+\bibitem{Borwein1992}
+\bysame, \emph{On the irrationality of certain series}, Mathematical
+  Proceedings of the Cambridge Philosophical Society \textbf{112} (1992),
+  no.~1, 141--146,
+  \href{https://doi.org/10.1017/S030500410007081X}{\nolinkurl{doi:10.1017/S030500410007081X}}.
+
+\bibitem{Chowla1947}
+Sarvadaman Chowla, \emph{On series of the {L}ambert type which assume
+  irrational values for rational values of the argument}, Proceedings of the
+  National Institute of Sciences of India \textbf{13} (1947), 171--173.
+
+\bibitem{Cook2026a}
+Will Cook, \emph{{Erd{\H{o}}s} \#257: irrationality for every
+  reciprocal-summable support and every integer base}, Palomar Registry entry
+  \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-21-000018}{PALOMAR-2026-10-21-000018}
+  (Apache-2.0; \path{wcook04/plectis-erdos-lean}, commit \path{c39cea6a9767}),
+  2026.
+
+\bibitem{Cook2026b}
+\bysame, \emph{{Erd{\H{o}}s} problem \#257: all base irrationality of the
+  reciprocal {M}ersenne subseries for every infinite reciprocal summable
+  support, with weighted mass and positive cover extensions, achievement set
+  geometry, and exact greedy membership criteria}, Palomar Registry entry
+  \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-21-000020}{PALOMAR-2026-10-21-000020}
+  (Apache-2.0; \path{wcook04/plectis-erdos-lean}, commit \path{52f29ad173b0}),
+  2026.
+
+\bibitem{Duverney1996}
+Daniel Duverney, \emph{{\`A} propos de la s{\'e}rie $\sum_{n=1}^{+\infty}
+  \frac{x^n}{q^n - 1}$}, Journal de Th{\'e}orie des Nombres de Bordeaux
+  \textbf{8} (1996), no.~1, 173--181,
+  \href{https://doi.org/10.5802/jtnb.163}{\nolinkurl{doi:10.5802/jtnb.163}}.
+
+\bibitem{DuverneyTachiya2019}
+Daniel Duverney and Yohei Tachiya, \emph{Refinement of the
+  {C}howla--{E}rd{\H{o}}s method and linear independence of certain {L}ambert
+  series}, Forum Mathematicum \textbf{31} (2019), no.~6, 1557--1566,
+  \href{https://doi.org/10.1515/forum-2018-0299}{\nolinkurl{doi:10.1515/forum-2018-0299}}.
+
+\bibitem{Erdos1948}
+Paul Erd{\H{o}}s, \emph{On arithmetical properties of {L}ambert series},
+  Journal of the Indian Mathematical Society (New Series) \textbf{12} (1948),
+  63--66.
+
+\bibitem{Erdos1968}
+\bysame, \emph{On the irrationality of certain series}, The Mathematics Student
+  \textbf{36} (1968), 222--226.
+
+\bibitem{Erdos1988}
+\bysame, \emph{On the irrationality of certain series: problems and results},
+  New Advances in Transcendence Theory (Alan Baker, ed.), Cambridge University
+  Press, Cambridge, 1988, pp.~102--109,
+  \href{https://doi.org/10.1017/CBO9780511897184.009}{\nolinkurl{doi:10.1017/CBO9780511897184.009}}.
+
+\bibitem{Landau1908}
+Edmund Landau, \emph{{\"U}ber die {E}inteilung der positiven ganzen {Z}ahlen in
+  vier {K}lassen nach der {M}indestzahl der zu ihrer additiven
+  {Z}usammensetzung erforderlichen {Q}uadrate}, Archiv der Mathematik und Physik
+  (3) \textbf{13} (1908), 305--312.
+
+\bibitem{LucaTachiya2014}
+Florian Luca and Yohei Tachiya, \emph{Irrationality of {L}ambert series
+  associated with a periodic sequence}, International Journal of Number Theory
+  \textbf{10} (2014), no.~3, 623--636,
+  \href{https://doi.org/10.1142/S1793042113501121}{\nolinkurl{doi:10.1142/S1793042113501121}}.
+
+\bibitem{TaoTeravainen2025}
+Terence Tao and Joni Ter{\"a}v{\"a}inen, \emph{Quantitative correlations and
+  some problems on prime factors of consecutive integers},
+  \href{https://arxiv.org/abs/2512.01739}{arXiv:2512.01739}, 2025.
+
+\end{thebibliography}

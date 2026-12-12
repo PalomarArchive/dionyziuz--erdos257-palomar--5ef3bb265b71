@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos257.irrational_of_prime_mod_one_invariant",
+    "Erdos257.irrational_of_eventually_periodic",
+    "Erdos257.irrational_squarefree_mod_ap",
+    "Erdos257.irrational_sum_two_squares",
+    "Erdos257.irrational_norm_form_of_mod_one_rep",
+    "Erdos257.irrational_x2_add_2y2",
+    "Erdos257.irrational_x2_add_3y2",
+    "Erdos257.irrational_x2_add_4y2",
+    "Erdos257.irrational_norm_form_mod_ap",
+    "Erdos257.irrational_symmDiff_finite_norm_form",
+    "Erdos257.irrational_prime_exp_pred_mod",
+    "Erdos257.irrational_primes_mod_one_monoid",
+    "Erdos257.irrational_div_exp_mod_set",
+    "Erdos257.irrational_of_cofinite_prime_parity_flip",
+    "Erdos257.irrational_base_b_of_smooth_divisible_gaps"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
