@@ -9,8 +9,8 @@ public section
 
 This file states fifteen flagship partial theorems toward Erdős Problem #257
 (Erdős 1948, 1968, 1988; Bloom `erdosproblems.com/257`) using **only standard Mathlib primitives**
-(zero custom definitions), organized as four independent proof engines together with eleven
-concrete applications and corollaries.
+(zero custom definitions), organized as three elementary irrationality engines together with
+twelve concrete applications and corollaries across four theorem groups.
 
 ## Mathematical context and scope
 For an infinite set `A ⊆ ℕ_{≥ 1}` and an integer base `b ≥ 2`, **Erdős Problem #257** asks
@@ -69,7 +69,9 @@ divisible-gap criterion, it establishes fifteen machine-verified theorems:
    - `irrational_prime_exp_pred_mod`: For `D ≥ 1`, `P : ℕ → ℕ → Prop` with `P p 0 ↔ P p 1` for
      all primes `p ≡ 1 [MOD D]`, and `R : Set ℕ`, whenever
      `{n ≥ 1 | n % D ∈ R ∧ ∀ q prime, P q (n.factorization q)}` is infinite, its base-2 Lambert
-     subseries is irrational.
+     subseries is irrational (subsuming Erdős 1948 at `D = 1, R = Set.univ, P ≡ True`, purely
+     periodic Luca–Tachiya 2014 at `P ≡ True`, and `s`-free/squarefree Duverney–Tachiya 2019 at
+     `D = 1, R = Set.univ, P q e := e < s` for `s ≥ 2`).
    - `irrational_primes_mod_one_monoid`: For every `D ≥ 1`, the multiplicative monoid
      `S(Q_D) = {n ≥ 1 | ∀ p prime, p ∣ n → p ≡ 1 [MOD D]}` (asymptotic density `0` for `D ≥ 3`,
      divergent reciprocal sum; `D = 1` recovers Erdős 1948) yields an irrational base-2 Lambert

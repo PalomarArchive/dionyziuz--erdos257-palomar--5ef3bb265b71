@@ -51,7 +51,7 @@
 \begin{document}
 
 \begin{abstract}
-For an infinite set A of positive integers and an integer base b at least 2, Erd\H{o}s Problem \#257 asks whether the Lambert subseries summing 1/(b to the n minus 1) over n in A is always irrational, primarily at base 2. While the full conjecture remains open, we establish four elementary irrationality engines with eleven applications (formalized as fifteen public theorems in Lean 4 and Mathlib with zero custom definitions in the statement surface and standard axioms only) targeting divergent-reciprocal supports at base 2 and general-base smooth divisible gaps. First, an elementary cyclotomic prime-window construction on values of the D-th cyclotomic polynomial at multiples of 4D (using neither Dirichlet L-functions nor the prime number theorem in arithmetic progressions) yields a master multiplicative invariance theorem for primes congruent to 1 mod D at base 2; this gives an elementary base-2 specialization of Luca and Tachiya (2014) for eventually periodic supports and covers all infinite squarefree sets in an arithmetic progression (extending modulus 1 of Duverney and Tachiya 2019). Second, norm-form composition and Thue's pigeonhole lemma yield irrationality for zero-density, divergent-reciprocal binary quadratic norm forms: sums of two squares, general forms x squared plus k y squared under prime representability mod D, explicit cases k = 2, 3, 4, arithmetic progressions, and finite symmetric-difference edits. Third, we treat local prime-exponent predicates with modulus constraints, multiplicative monoids of primes congruent to 1 mod D (zero density for D at least 3), modular exponent-divisibility sets, and an orthogonal cofinite prime parity-flip engine covering prime-factor parity supports. Finally, for every base b at least 2, we prove a P-smooth divisible-gap criterion covering upper-density-1 block supports unioned with P-smooth numbers.
+For an infinite set A of positive integers and an integer base b at least 2, Erd\H{o}s Problem \#257 asks whether the Lambert subseries summing 1/(b to the n minus 1) over n in A is always irrational, primarily at base 2. While the full conjecture remains open, we establish three elementary irrationality engines with twelve applications across four theorem groups (formalized as fifteen public theorems in Lean 4 and Mathlib with zero custom definitions in the statement surface and standard axioms only) targeting divergent-reciprocal supports at base 2 and general-base smooth divisible gaps. First, an elementary cyclotomic prime-window construction on values of the D-th cyclotomic polynomial at multiples of 4D (using neither Dirichlet L-functions nor the prime number theorem in arithmetic progressions) yields a master multiplicative invariance theorem for primes congruent to 1 mod D at base 2; this gives an elementary base-2 specialization of Luca and Tachiya (2014) for eventually periodic supports and covers full infinite squarefree residue classes (extending modulus 1 of Duverney and Tachiya 2019). Second, norm-form composition and Thue's pigeonhole lemma yield irrationality for zero-density, divergent-reciprocal binary quadratic norm forms: sums of two squares, general forms x squared plus k y squared under prime representability mod D (Euler's idoneal numbers), explicit cases k = 2, 3, 4, arithmetic progressions, and finite symmetric-difference edits. Third, we treat local prime-exponent predicates with modulus constraints, multiplicative monoids of primes congruent to 1 mod D (zero density for D at least 3), modular exponent-divisibility sets, and an orthogonal cofinite prime parity-flip engine covering prime-factor parity supports. Finally, for every base b at least 2, we prove a P-smooth divisible-gap criterion covering upper-density-1 block supports unioned with P-smooth numbers.
 \end{abstract}
 
 \maketitle
@@ -77,11 +77,11 @@ is irrational.
 Several substantial partial regimes of Conjecture~\ref{conj:257} are already established in the literature:
 \begin{itemize}
   \item \emph{Sparse / reciprocal-summable supports:} Erd\H{o}s~\cite{Erdos1968} proved irrationality under strong sparsity hypotheses such as pairwise coprime supports with finite reciprocal sum $\sum_{n \in A} 1/n < \infty$. Recently, Will Cook~\cite{Cook2026a,Cook2026b} formalized in Lean~4 (Apache-2.0) the all-base irrationality of $L_b(A)$ for every infinite reciprocal-summable support ($\sum_{n \in A} 1/n < \infty$), together with weighted-mass, positive-cover, achievement-set, and exact greedy-membership extensions. (We inspected~\cite{Cook2026a,Cook2026b} for technique inspiration on carry/block arguments without copying any code, and we omit dedicated reciprocal-summable criteria from our formal benchmark suite.)
-  \item \emph{Eventually periodic and squarefree supports:} Luca and Tachiya~\cite[Theorem~1.1]{LucaTachiya2014} proved that $\sum_{n=1}^{\infty} a_n / (q^n - 1)$ is irrational for every integer $|q| > 1$ and every eventually periodic rational sequence $\{a_n\}_{n \ge 1}$ not eventually zero. Duverney and Tachiya~\cite{DuverneyTachiya2019} refined the Chowla--Erd\H{o}s method to prove irrationality (and $\Q$-linear independence over powers of $2$) for $s$-free and squarefree Lambert series $\sum_{n \text{ squarefree}} 1/(2^n - 1)$.
+  \item \emph{Eventually periodic and squarefree supports:} Luca and Tachiya~\cite[Theorem~1.1]{LucaTachiya2014} proved that $\sum_{n=1}^{\infty} a_n / (q^n - 1)$ is irrational for every integer $|q| > 1$ and every eventually periodic rational sequence $\{a_n\}_{n \ge 1}$ not eventually zero. Duverney and Tachiya~\cite{DuverneyTachiya2019} refined the Chowla--Erd\H{o}s method to prove irrationality (and $\Q$-linear independence of families evaluated at powers of $2$ and general integer bases) for $s$-free and squarefree Lambert series $\sum_{n \text{ squarefree}} 1/(2^n - 1)$.
   \item \emph{The full prime support $A = \PP$:} Observing that $L_2(\PP) = \sum_{p \in \PP} 1/(2^p - 1) = \sum_{m=1}^{\infty} \omega(m)/2^m$, Tao and Ter\"av\"ainen~\cite{TaoTeravainen2025} recently settled the prime support $A = \PP$ using quantitative two-point correlations of multiplicative functions and high-dimensional Maynard-type sieves.
 \end{itemize}
 
-This paper does \emph{not} resolve Conjecture~\ref{conj:257} in full generality. Instead, we develop four completely elementary proof engines---and eleven concrete applications and corollaries, formalized as fifteen public Lean~4 theorems in \path{anc/Erdos257Core.lean} with zero custom definitions in the statement surface---targeting large divergent-reciprocal ($\sum_{n \in A} 1/n = \infty$) families at base $2$ together with a general-base ($b \ge 2$) smooth divisible-gap criterion.
+This paper does \emph{not} resolve Conjecture~\ref{conj:257} in full generality. Instead, we develop three completely elementary irrationality engines---and twelve concrete applications and corollaries across four theorem groups, formalized as fifteen public Lean~4 theorems in \path{anc/Erdos257Core.lean} with zero custom definitions in the statement surface---targeting large divergent-reciprocal ($\sum_{n \in A} 1/n = \infty$) families at base $2$ together with a general-base ($b \ge 2$) smooth divisible-gap criterion.
 
 \paragraph{\textbf{Notation.}} Throughout, $\N := \{0, 1, 2, \dots\}$, $\N_{>0} := \{1, 2, \dots\}$, $\PP$ denotes the set of prime numbers, $\varphi(D)$ is Euler's totient function, $\Phi_D(X) \in \Z[X]$ is the $D$-th cyclotomic polynomial, $v_q(n)$ is the $q$-adic valuation of $n \ge 1$, $p^e \parallel m$ denotes exact prime-power divisibility ($p^e \mid m$ and $p^{e+1} \nmid m$, writing $p \parallel m$ for $e = 1$), $\omega(n)$ and $\Omega(n)$ denote the numbers of prime factors of $n$ counted without and with multiplicity, and $\SymDiff$ denotes symmetric difference. For any $D \ge 1$, set $Q_D := \{p \in \PP : p \equiv 1 \pmod{D}\}$. For any subset $P \subseteq \PP$ (finite or infinite), let
 \[
@@ -89,7 +89,7 @@ This paper does \emph{not} resolve Conjecture~\ref{conj:257} in full generality.
 \]
 denote the multiplicative monoid generated by $P$; thus $S(Q_D)$ consists of positive integers all of whose prime factors satisfy $p \equiv 1 \pmod{D}$, while for finite $P \subset \PP$, $S(P)$ is the set of $P$-smooth positive integers.
 
-Relative to the cited literature~\cite{Chowla1947,Erdos1948,Erdos1968,Erdos1988,Borwein1991,Borwein1992,Duverney1996,LucaTachiya2014,DuverneyTachiya2019,TaoTeravainen2025,BloomErdos257,Cook2026a,Cook2026b}, our main contributions are: (i) the elementary cyclotomic prime-window engine (Proposition~\ref{prop:cyclo-window}) proving base-$2$ $Q_D$-multiplicative invariance (Theorem~\ref{thm:qd-master}(a)) without Dirichlet $L$-functions or the prime number theorem in arithmetic progressions; (ii) the zero-density, divergent-reciprocal binary quadratic norm-form suite (Theorem~\ref{thm:norm-forms}, unweighted indicator $1_{N_k}$ contrasting with Chowla's weighted $r(n)$) and modular prime-exponent / $S(Q_D)$ monoid criteria (Theorem~\ref{thm:monoids-parity}(a)--(c)); (iii) the orthogonal cofinite prime parity-flip engine (Theorem~\ref{thm:monoids-parity}(d)); and (iv) the general-base ($b \ge 2$) $P$-smooth divisible-gap criterion (Theorem~\ref{thm:general-base}). Prior-art overlaps are explicitly separated below; wider literature priority outside the cited references is unknown. Figure~\ref{fig:architecture} summarizes the logical architecture of the four engines and their relationship to the remaining open frontier.
+Relative to the cited literature~\cite{Chowla1947,Erdos1948,Erdos1968,Erdos1988,Borwein1991,Borwein1992,Duverney1996,LucaTachiya2014,DuverneyTachiya2019,TaoTeravainen2025,BloomErdos257,Cook2026a,Cook2026b}, our main contributions are: (i) the elementary cyclotomic prime-window engine (Proposition~\ref{prop:cyclo-window}) proving base-$2$ $Q_D$-multiplicative invariance (Theorem~\ref{thm:qd-master}(a)) without Dirichlet $L$-functions or the prime number theorem in arithmetic progressions; (ii) the zero-density, divergent-reciprocal binary quadratic norm-form suite (Theorem~\ref{thm:norm-forms}, unweighted indicator $1_{N_k}$ contrasting with Chowla's weighted $r(n)$) and modular prime-exponent / $S(Q_D)$ monoid criteria (Theorem~\ref{thm:monoids-parity}(a)--(c)); (iii) the orthogonal cofinite prime parity-flip engine (Theorem~\ref{thm:monoids-parity}(d)); and (iv) the general-base ($b \ge 2$) $P$-smooth divisible-gap criterion (Theorem~\ref{thm:general-base}). Prior-art overlaps are explicitly separated below; wider literature priority outside the cited references is unknown. Figure~\ref{fig:architecture} summarizes the logical architecture of the three elementary engines and four theorem groups alongside the remaining open frontier.
 
 \begin{figure}[ht]
 \centering
@@ -121,13 +121,13 @@ Relative to the cited literature~\cite{Chowla1947,Erdos1948,Erdos1968,Erdos1988,
   \draw[arr, dashed] (monoid) -- (open);
   \draw[arr, dashed] (genb) -- (open);
 \end{tikzpicture}
-\caption{Logical architecture of the four formalized elementary irrationality engines (four independent proof engines yielding fifteen Lean~4 theorems), alongside the remaining open frontier.}
+\caption{Logical architecture of the three formalized elementary irrationality engines and twelve applications/corollaries across four theorem groups (fifteen Lean~4 theorems total), alongside the remaining open frontier.}
 \label{fig:architecture}
 \end{figure}
 
 \subsection{Statement of Main Theorems}\label{subsec:statements}
 
-Our fifteen Lean-verified theorems (four independent engines plus eleven applications and corollaries) organize cleanly into four main theorems (Theorems~\ref{thm:qd-master}--\ref{thm:general-base}).
+Our fifteen Lean-verified theorems (three elementary irrationality engines plus twelve applications and corollaries) organize cleanly into four main theorem groups (Theorems~\ref{thm:qd-master}--\ref{thm:general-base}).
 
 \begin{theorem}[Master $Q_D$-Multiplicative Invariance, Eventually Periodic Sets, and Squarefree APs]\label{thm:qd-master}
 Let $D \ge 1$ be an integer.
@@ -146,16 +146,16 @@ Let $D \ge 1$ be an integer.
 For every $k \in \N$, set $N_k := \{n \in \N_{>0} : \exists x, y \in \N,\; n = x^2 + k y^2\}$.
 \begin{enumerate}[label=(\alph*)]
   \item \emph{Sums of two squares:} $L_2(N_1) = \sum_{n \ge 1,\, n = a^2 + b^2} 1/(2^n - 1)$ is irrational. (This treats the unweighted indicator $1_{N_1}$, contrasting with Chowla's weighted series $\sum r(n)/t^n$~\cite{Chowla1947}, and is also recovered by part~(b) at $(k, D) = (1, 4)$ and by Theorem~\ref{thm:monoids-parity}(c) at $(D, k, \mathrm{Bad}) = (4, 2, \{3\})$.)
-  \item \emph{General binary norm forms:} For any $k \in \N$ (effective domain $k \ge 1$, since no prime is a square) and $D \ge 1$, if every prime $p \equiv 1 \pmod{D}$ admits a representation $p = u^2 + k v^2$ with $u, v \in \N$, then $L_2(N_k)$ is irrational.
+  \item \emph{General binary norm forms:} For any $k \in \N$ (non-vacuous effective domain: Euler's idoneal numbers $k \ge 1$; see remark below) and $D \ge 1$, if every prime $p \equiv 1 \pmod{D}$ admits a representation $p = u^2 + k v^2$ with $u, v \in \N$, then $L_2(N_k)$ is irrational.
   \item \emph{Norm form $x^2 + 2y^2$:} $L_2(N_2)$ is irrational.
   \item \emph{Norm form $x^2 + 3y^2$:} $L_2(N_3)$ is irrational.
   \item \emph{Norm form $x^2 + 4y^2$:} $L_2(N_4)$ is irrational.
-  \item \emph{Norm forms in arithmetic progressions:} Let $k, D_0, D, r \in \N$ with $D \ge 1$ and $D_0 \mid D$ (effective domain $k \ge 1$). Suppose every prime $p \equiv 1 \pmod{D_0}$ has the form $u^2 + k v^2$, and suppose $N_{k, D, r} := \{n \in N_k : n \equiv r \pmod{D}\}$ is infinite. Then $L_2(N_{k, D, r})$ is irrational. (Setting $k = 1$ and $D_0 = 4$ gives sums of two squares in any infinite arithmetic progression modulo $4m$, i.e., $4 \mid D$.)
+  \item \emph{Norm forms in arithmetic progressions:} Let $k, D_0, D, r \in \N$ with $D \ge 1$ and $D_0 \mid D$ (effective domain: Euler's idoneal numbers $k \ge 1$). Suppose every prime $p \equiv 1 \pmod{D_0}$ has the form $u^2 + k v^2$, and suppose $N_{k, D, r} := \{n \in N_k : n \equiv r \pmod{D}\}$ is infinite. Then $L_2(N_{k, D, r})$ is irrational. (Setting $k = 1$ and $D_0 = 4$ gives sums of two squares in any infinite norm-form intersection $N_{1, D, r}$ with $4 \mid D$.)
   \item \emph{Finite symmetric-difference stability:} Under the hypotheses of part~(b), for every subset $A \subseteq \N_{>0}$ such that $A \SymDiff N_k$ is finite, $L_2(A)$ is irrational.
 \end{enumerate}
 \end{theorem}
 
-By Landau's theorem~\cite{Landau1908}, $|N_1 \cap [1, X]| \sim c X / \sqrt{\log X}$, so $N_1$ (and similarly $N_2, N_3, N_4$) has asymptotic density $0$; yet its reciprocal sum diverges because $\sum_{n \in N_k} 1/n \ge \prod_{p \equiv 1 \pmod{D}} (1 + 1/p) = \infty$, placing Theorem~\ref{thm:norm-forms} squarely outside the reciprocal-summable regime of~\cite{Cook2026a,Cook2026b}.
+By class field theory~\cite[Theorems~6.1, 8.19, 9.2]{Cox2013}, a modulus $D \ge 1$ for which every prime $p \equiv 1 \pmod{D}$ is represented by $u^2 + k v^2$ exists if and only if the ring class group $\operatorname{Cl}(-4k)$ has exponent dividing $2$, i.e., if and only if $k \ge 1$ is one of Euler's \emph{idoneal (convenient) numbers} ($65$ known values up to $k = 1848$, at most $67$ without GRH by Weinberger~\cite{Weinberger1973} and Kani~\cite{Kani2011}, and exactly $65$ under GRH); for non-idoneal $k$ (such as $k = 11, 14, 17, \dots$), parts~(b), (f), and~(g) hold vacuously. By Landau's theorem~\cite{Landau1908}, $|N_1 \cap [1, X]| \sim c X / \sqrt{\log X}$, so $N_1$ (and similarly $N_2, N_3, N_4$) has asymptotic density $0$; yet its reciprocal sum diverges because $\sum_{n \in N_k} 1/n \ge \prod_{p \equiv 1 \pmod{D}} (1 + 1/p) = \infty$, placing Theorem~\ref{thm:norm-forms} squarely outside the reciprocal-summable regime of~\cite{Cook2026a,Cook2026b}.
 
 \begin{theorem}[Prime-Exponent Predicates, $S(Q_D)$ Monoids, Modular Exponent Divisibility, and Cofinite Prime Parity-Flip]\label{thm:monoids-parity}
 \leavevmode
@@ -164,7 +164,7 @@ By Landau's theorem~\cite{Landau1908}, $|N_1 \cap [1, X]| \sim c X / \sqrt{\log 
   \[
     A_{D, P, R} := \{n \in \N_{>0} : (n \bmod D) \in R \;\land\; \forall q \in \PP,\; P(q, v_q(n))\}
   \]
-  is infinite, then $L_2(A_{D, P, R})$ is irrational.
+  is infinite, then $L_2(A_{D, P, R})$ is irrational. (This subsumes Erd\H{o}s~\cite{Erdos1948} at $D = 1$, $R = \N$, $P \equiv \mathrm{True}$, purely periodic cases of Luca--Tachiya~\cite{LucaTachiya2014} at $P \equiv \mathrm{True}$, and $s$-free/squarefree cases of Duverney--Tachiya~\cite{DuverneyTachiya2019} at $D = 1$, $R = \N$, $P(q, e) \equiv (e < s)$ for $s \ge 2$.)
   \item \emph{Multiplicative monoids $S(Q_D)$:} For every integer $D \ge 1$, the base-$2$ Lambert subseries $L_2(S(Q_D))$ is irrational. (For $D \ge 3$, $S(Q_D)$ has asymptotic density $0$ with counting function of order $X (\log X)^{1/\varphi(D) - 1}$, while $\sum_{n \in S(Q_D)} 1/n = \prod_{p \equiv 1 \pmod{D}} (1 - 1/p)^{-1} = \infty$; $D = 1$ gives $S(Q_1) = \N_{>0}$ of Erd\H{o}s~\cite{Erdos1948}, and $D = 2$ gives odd positive integers of density $1/2$. Note also that $S(Q_D) = E_{D, 0, \N \setminus \{1 \bmod D\}}$ inside part~(c).)
   \item \emph{Modular prime-exponent divisibility sets:} For every $D \ge 1$, $k \in \N$, and subset $\mathrm{Bad} \subseteq \N$ with $(1 \bmod D) \notin \mathrm{Bad}$, setting
   \[
@@ -199,9 +199,9 @@ Theorem~\ref{thm:monoids-parity}(d) operates orthogonally to multiplicative inva
 Theorem~\ref{thm:general-base} admits explicit witnesses in both the reciprocal-summable and divergent-reciprocal regimes:
 \begin{itemize}
   \item Taking $B = \emptyset$ and any infinite $A \subseteq S(P)$ (where $\sum_{n \in S(P)} 1/n = \prod_{p \in P}(1 - 1/p)^{-1} < \infty$) satisfies the hypothesis for all $b \ge 2$ (e.g., $M = (\prod_{p \in P} p)^m$ and $W = 2^m - 1$ for sufficiently large $m$); this reciprocal-summable subcase overlaps Cook~\cite{Cook2026a,Cook2026b}.
-  \item Going outside reciprocal-summable criteria, define the block union $B_{\mathrm{blk}} := \bigcup_{k=0}^{\infty} [s_k, e_k]$ by $s_0 = 1$, $e_k = (k + 2) s_k$, and $s_{k+1} = (k + 10)\, e_k!$. Then $B_{\mathrm{blk}}$ has upper asymptotic density $1$ (hence $\sum_{n \in B_{\mathrm{blk}}} 1/n = \infty$), and for any fixed finite prime set $P$ and any $K \in \N$, taking $M = e_k!$, $m = \lfloor e_k / \prod_{p \in P} p \rfloor$, and $W = M$ for sufficiently large $k$ satisfies every hypothesis of Theorem~\ref{thm:general-base} for every $b \ge 2$ (since $e_k! \ge 3$, $m \ge 2$, $(\prod_{p \in P} p)^m \mid e_k!$, every $n \in B_{\mathrm{blk}}$ with $n \le 2 e_k! < s_{k+1}$ satisfies $n \le e_k$ and hence $n \mid e_k!$, and $2^m - 1$ grows double-exponentially faster than $\log_b(K e_k!)$). This yields irrationality of $L_b(A)$ for every infinite $A \subseteq B_{\mathrm{blk}} \cup S(P)$ even though $S(P)$ obstructs small-tail arguments.
+  \item Going outside reciprocal-summable criteria, define the block union $B_{\mathrm{blk}} := \bigcup_{k=0}^{\infty} [s_k, e_k]$ by $s_0 = 1$, $e_k = (k + 2) s_k$, and $s_{k+1} = (k + 10)\, e_k!$. Then $B_{\mathrm{blk}}$ has upper asymptotic density $1$ (hence $\sum_{n \in B_{\mathrm{blk}}} 1/n = \infty$), and for any fixed finite prime set $P$ and any $K \in \N$, taking $M = e_k!$, $m = \lfloor e_k / \prod_{p \in P} p \rfloor$, and $W = M$ for sufficiently large $k$ satisfies every hypothesis of Theorem~\ref{thm:general-base} for every $b \ge 2$ (since $e_k! \ge 3$, $m \ge 2$, $(\prod_{p \in P} p)^m \mid e_k!$, every $n \in B_{\mathrm{blk}}$ with $n \le 2 e_k! < s_{k+1}$ satisfies $n \le e_k$ and hence $n \mid e_k!$, and $2^m - 1$ grows exponentially in $e_k$, hence faster than $\log_b(K e_k!)$). This yields irrationality of $L_b(A)$ for every infinite $A \subseteq B_{\mathrm{blk}} \cup S(P)$ even though $S(P)$ obstructs small-tail arguments.
 \end{itemize}
-(Remark~\ref{rem:parity-inst} and the explicit $B_{\mathrm{blk}}$ witness in Remark~\ref{rem:nonvacuity} are elementary prose verifications not formalized inside \path{anc/Erdos257Core.lean}.)
+(Remarks~\ref{rem:parity-inst} and~\ref{rem:nonvacuity} are elementary prose verifications not formalized inside \path{anc/Erdos257Core.lean}.)
 \end{remark}
 
 \section{The Elementary Cyclotomic Prime-Window Engine}\label{sec:cyclotomic}
@@ -236,7 +236,7 @@ Let $D \ge 2$, let $p$ be a prime with $p \nmid 4D$, and let $e \ge 1$.
 \begin{enumerate}[label=(\alph*)]
   \item If $p^{e+1} \mid C_D(u_1)$, $p^{e+1} \mid C_D(u_2)$, and $u_1 \equiv u_2 \pmod{p^e}$, then $u_1 \equiv u_2 \pmod{p^{e+1}}$.
   \item The number of residues $u \in \{0, \dots, p^e - 1\}$ with $p^e \mid C_D(u)$ is at most $\varphi(D)$.
-  \item For every $U_0 \ge 1$, setting $M := \prod_{u=1}^{U_0} C_D(u)$ and $E_p := \max\{e : p^e \le (8DU_0)^D\}$,
+  \item For every $U_0 \ge 1$, setting $M := \prod_{u=1}^{U_0} C_D(u)$ and $E_p := \max\{j \in \N : p^j \le (8DU_0)^D\}$,
   \[
     v_p(M) \le \varphi(D)\bigl(v_p(U_0!) + E_p\bigr).
   \]
@@ -459,10 +459,10 @@ Thm.~\ref{thm:general-base} & \texttt{irrational\_base\_b\_of\_smooth\_divisible
 \end{table}
 
 \subsection*{What Remains Open}
-Conjecture~\ref{conj:257} remains open for arbitrary divergent-reciprocal supports $A \subseteq \N_{>0}$ lacking multiplicative invariance, parity-flip symmetry, or smooth divisible gaps. A concrete open benchmark lying outside both the four elementary engines above and the reciprocal-summable regime of~\cite{Cook2026a,Cook2026b} is the positive-density support $A = \{n \ge 1 : \omega(n) \equiv 0 \pmod{3}\}$ (or an unstructured positive-relative-density subset of $\PP$). Note that the full prime support $A = \PP$, where $L_2(\PP) = \sum_{n=1}^{\infty} \omega(n)/2^n$, also lies outside these elementary Chowla--Erd\H{o}s engines (since $d_{\PP}(pm') = d_{\PP}(m') + 1$ rather than $2 d_{\PP}(m')$), though it was recently settled analytically by Tao and Ter\"av\"ainen~\cite{TaoTeravainen2025} using quantitative two-point correlations and high-dimensional sieves. Extending the $Q_D$-invariance engine from base $2$ to arbitrary bases $b \ge 2$ via higher exact prime powers $p^{b-1} \parallel m$ is a natural intermediate step for \emph{full prime-power-invariant} supports ($a \in A \iff p^e a \in A$ for all $0 \le e \le b - 1$ when $p \nmid a$, such as binary norm forms $N_k$ and $S(Q_D)$, though not coprime-only invariant supports such as squarefree integers).
+Conjecture~\ref{conj:257} remains open for arbitrary divergent-reciprocal supports $A \subseteq \N_{>0}$ lacking multiplicative invariance, parity-flip symmetry, or smooth divisible gaps. A concrete open benchmark lying outside both the three elementary engines above and the reciprocal-summable regime of~\cite{Cook2026a,Cook2026b} is the positive-density support $A = \{n \ge 1 : \omega(n) \equiv 0 \pmod{3}\}$ (or an unstructured positive-relative-density subset of $\PP$). Note that the full prime support $A = \PP$, where $L_2(\PP) = \sum_{n=1}^{\infty} \omega(n)/2^n$, also lies outside these elementary Chowla--Erd\H{o}s engines (since $d_{\PP}(pm') = d_{\PP}(m') + 1$ rather than $2 d_{\PP}(m')$), though it was recently settled analytically by Tao and Ter\"av\"ainen~\cite{TaoTeravainen2025} using quantitative two-point correlations and high-dimensional sieves. Extending the $Q_D$-invariance engine from base $2$ to arbitrary bases $b \ge 2$ via higher exact prime powers $p^{b-1} \parallel m$ is a natural intermediate step for \emph{full prime-power-invariant} supports ($a \in A \iff p^e a \in A$ for all $0 \le e \le b - 1$ when $p \nmid a$, such as binary norm forms $N_k$ and $S(Q_D)$, though not coprime-only invariant supports such as squarefree integers).
 
 \section*{Acknowledgements}
-The author thanks the Lean~4 and Mathlib communities and Thomas Bloom's Erd\H{o}s Problems database~\cite{BloomErdos257}. We gratefully acknowledge the prior Palomar Registry formalizations of reciprocal-summable all-base irrationality and extensions for Erd\H{o}s Problem~\#257 by Will Cook~\cite{Cook2026a,Cook2026b} (Apache-2.0); those entries were inspected for technique inspiration on carry/block arguments without copying code, and all results in the present work were developed independently. Exploratory theorem discovery and Lean~4 proof search were conducted using the author's human-in-the-loop AI-assisted proving harness; the fifteen selected theorems and their formal proofs in \path{anc/Erdos257Core.lean} were independently machine-checked by the Lean~4 kernel (standard axioms only), while the informal prose proofs, literature comparisons, and Remarks~\ref{rem:parity-inst}--\ref{rem:nonvacuity} were audited by the author and the author's local automated LLM-assisted pre-submission audit rather than formalized in Lean. No independent human peer refereeing has occurred.
+The author thanks the Lean~4 and Mathlib communities and Thomas Bloom's Erd\H{o}s Problems database~\cite{BloomErdos257}. We gratefully acknowledge the prior Palomar Registry formalizations of reciprocal-summable all-base irrationality and extensions for Erd\H{o}s Problem~\#257 by Will Cook~\cite{Cook2026a,Cook2026b} (Apache-2.0); those entries were inspected for technique inspiration on carry/block arguments without copying code, and all proofs and Lean formalizations in the present work were written from scratch with zero copied code. Exploratory theorem discovery and Lean~4 proof search were conducted using the author's human-in-the-loop AI-assisted proving harness; the fifteen selected theorems and their formal proofs in \path{anc/Erdos257Core.lean} were independently machine-checked by the Lean~4 kernel (standard axioms only), while the informal prose proofs, literature comparisons, and Remarks~\ref{rem:parity-inst}--\ref{rem:nonvacuity} were audited by the author and the author's local automated LLM-assisted pre-submission audit rather than formalized in Lean. No independent human peer refereeing has occurred.
 
 \providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
 \providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
@@ -508,6 +508,12 @@ Will Cook, \emph{{Erd{\H{o}}s} \#257: irrationality for every
   (Apache-2.0; \path{wcook04/plectis-erdos-lean}, commit \path{52f29ad173b0}),
   2026.
 
+\bibitem{Cox2013}
+David~A. Cox, \emph{Primes of the Form $x^2 + n y^2$: Fermat, Class Field
+  Theory, and Complex Multiplication}, 2nd ed., Pure and Applied Mathematics,
+  John Wiley \& Sons, Hoboken, NJ, 2013,
+  \href{https://doi.org/10.1002/9781118400722}{\nolinkurl{doi:10.1002/9781118400722}}.
+
 \bibitem{Duverney1996}
 Daniel Duverney, \emph{{\`A} propos de la s{\'e}rie $\sum_{n=1}^{+\infty}
   \frac{x^n}{q^n - 1}$}, Journal de Th{\'e}orie des Nombres de Bordeaux
@@ -535,6 +541,11 @@ Paul Erd{\H{o}}s, \emph{On arithmetical properties of {L}ambert series},
   Press, Cambridge, 1988, pp.~102--109,
   \href{https://doi.org/10.1017/CBO9780511897184.009}{\nolinkurl{doi:10.1017/CBO9780511897184.009}}.
 
+\bibitem{Kani2011}
+Ernst Kani, \emph{Idoneal numbers and some generalizations}, Annales des
+  Sciences Math{\'e}matiques du Qu{\'e}bec \textbf{35} (2011), no.~2,
+  197--227.
+
 \bibitem{Landau1908}
 Edmund Landau, \emph{{\"U}ber die {E}inteilung der positiven ganzen {Z}ahlen in
   vier {K}lassen nach der {M}indestzahl der zu ihrer additiven
@@ -551,6 +562,11 @@ Florian Luca and Yohei Tachiya, \emph{Irrationality of {L}ambert series
 Terence Tao and Joni Ter{\"a}v{\"a}inen, \emph{Quantitative correlations and
   some problems on prime factors of consecutive integers},
   \href{https://arxiv.org/abs/2512.01739}{arXiv:2512.01739}, 2025.
+
+\bibitem{Weinberger1973}
+Peter~J. Weinberger, \emph{Exponents of the class groups of complex quadratic
+  fields}, Acta Arithmetica \textbf{22} (1973), no.~2, 117--124,
+  \href{https://doi.org/10.4064/aa-22-2-117-124}{\nolinkurl{doi:10.4064/aa-22-2-117-124}}.
 
 \end{thebibliography}
 
