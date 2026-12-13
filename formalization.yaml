@@ -17,8 +17,8 @@ project:
     construction Phi_D(4Du) (requiring neither Dirichlet L-functions nor PNT in arithmetic
     progressions), yielding an independent elementary base-2 specialization of Luca & Tachiya
     (2014, Thm. 1.1) for all infinite eventually periodic supports (D >= 1, N_0 : N) and
-    irrationality for all infinite sets of squarefree integers in an arithmetic progression
-    n == r (mod D) (D >= 1, extending D = 1 of Duverney & Tachiya 2019);
+    irrationality for the full set of positive squarefree integers in any fixed residue class
+    n == r (mod D), provided that set is infinite (D >= 1, extending D = 1 of Duverney & Tachiya 2019);
     (2) irrationality of the base-2 Lambert subseries over zero-density, divergent-reciprocal
     binary quadratic norm forms: sums of two squares n = a^2 + b^2 (unweighted indicator,
     contrasting with Chowla 1947's weighted r(n) series), general forms x^2 + k y^2 (k : N,
